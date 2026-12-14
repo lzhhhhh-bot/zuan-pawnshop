@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>祖安当铺 · 下城夜市</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffbe56' d='M16 1L30 8V24L16 31L2 24V8Z'/%3E%3Cpath fill='%23211d33' d='M11 11H21V21H11Z'/%3E%3C/svg%3E"><style>
+*{box-sizing:border-box}html{color-scheme:dark;--ink:#10101a;--bg:#1d1d2c;--wire:#413b53;--muted:#b1a9c2;--gold:#ffc465;--red:#ff777c;--mint:#58e5c8;--violet:#bd97ff}
+body{margin:0;background:radial-gradient(ellipse at 18% 15%,#27203775,transparent 55%),linear-gradient(120deg,#10101a,#151322 60%,#11111b);color:#f6f0ed;font:15px/1.55 'Microsoft YaHei UI','PingFang SC',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;opacity:.15;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px);z-index:8}
+button,input{font:inherit}button{background:#302d41;border:1px solid #514a63;color:#f4edf4;font-weight:700;border-radius:5px;padding:9px 15px;cursor:pointer;transition:background .12s,transform .12s;box-shadow:inset 0 -2px #11111d55;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover{background:#49415d;border-color:#a89abd}button:active{transform:translateY(2px)}button:disabled{opacity:.43;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button.primary{color:#2a1821;background:#ffc25c;border-color:#ffda8d;box-shadow:inset 0 -3px #db893a,inset 0 2px #ffda8e}
+button.primary:hover{background:#ffd68a}button.danger{color:var(--red);background:#452731;border-color:#72404b}button.flat{background:transparent;box-shadow:none;color:var(--muted);border-color:transparent;padding:5px 3px;font-size:13px}button.flat:hover{color:white}button.square{width:40px;height:40px;padding:0}
+canvas{image-rendering:pixelated;vertical-align:middle}svg{width:19px;height:19px;flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}h2{font-size:18px;display:flex;align-items:center;gap:9px;letter-spacing:1px}h2 svg{color:var(--gold)}h3{font-size:16px}small,.small{font-size:13px;color:var(--muted)}.num,strong,b{font-family:Consolas,'Microsoft YaHei',monospace;font-weight:bold;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.good{color:var(--mint)}.bad{color:var(--red)}.muted{color:var(--muted)}.flex,.between,.tools{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1}
+header{background:#181722;border-bottom:1px solid #393345;box-shadow:0 3px #10101aff}
+main,.top{width:min(1220px,94%);margin:auto}.top{min-height:84px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:11px;margin-right:auto;white-space:nowrap}.brand canvas{width:51px;height:51px;filter:drop-shadow(0 2px 6px #ff9b2333)}h1{font-size:28px;line-height:1.18;letter-spacing:2px;font-weight:1000;text-shadow:0 3px #090810}.brand small{font:bold 10px monospace;letter-spacing:2.9px;color:#bda6bf;display:block;margin-top:4px}
+.stats{display:flex;align-items:center;gap:26px}.stat{display:flex;align-items:center;gap:11px;line-height:1.22}.stat canvas{width:32px;height:32px}.stat small{display:block;margin-bottom:3px}.stat strong{font-size:21px}.stat+.stat,.tools{border-left:1px solid #3f3a4e;padding-left:26px}.tools{gap:8px}.heat{width:100px;height:6px;background:#393246;position:relative;margin-top:7px}.heat i{height:100%;background:var(--red);display:block}.heat:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8%,#171622 8% 10%)}
+main{padding:23px 0 18px;display:grid;grid-template-columns:minmax(0,1.78fr) minmax(370px,1fr);gap:18px}
+.panel{background:linear-gradient(120deg,#222132,#1d1c2a 70%);border:1px solid var(--wire);border-radius:9px;box-shadow:inset 0 1px #ffffff08,0 4px #0c0b13,0 9px 21px #07061024;overflow:hidden;min-width:0}
+#shop{display:flex;flex-direction:column}.scene{position:relative;flex:1;min-height:316px;aspect-ratio:2.01;width:100%;isolation:isolate;background:#23192b;overflow:hidden}
+#scene{width:100%;height:100%;position:absolute;object-fit:cover;inset:0;object-position:center 52%}
+.scene:after{position:absolute;inset:0;content:'';pointer-events:none;box-shadow:inset 0 -14px 27px #0b081542,inset 0 0 0 3px #15132666;background:repeating-linear-gradient(0deg,#120d201c 0 1px,transparent 1px 4px)}
+.clock,.turn{position:absolute;z-index:1;top:15px;display:flex;align-items:center;gap:9px;background:#100e1cec;border:1px solid #71648095;border-radius:4px;padding:7px 11px;box-shadow:0 3px #0004;font-size:14px;font-weight:bold}.clock{left:16px}.turn{right:16px;gap:6px;font-size:13px}.clock svg{color:#ffe6a7;width:16px}.clock i{height:14px;width:1px;background:#716480}.turn i{width:8px;height:8px;background:#464055;transform:rotate(45deg);margin-left:2px}.turn i.on{background:var(--gold);box-shadow:0 0 5px #fcad4b80}
+.dialogue{padding:17px 23px 18px;border-top:2px solid #56415b;min-height:115px;position:relative;background:linear-gradient(100deg,#262336,#1d1b2b)}.dialogue h2{font-size:19px}.dialogue p{font-size:16px;line-height:1.72;color:#eee6ed;margin-top:8px;letter-spacing:.35px}.tag{font-size:12px;font-weight:bold;letter-spacing:.5px;padding:2px 8px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:color-mix(in srgb,currentColor 10%,transparent);border-radius:4px;white-space:nowrap}
+#trade{display:flex;flex-direction:column}.cap{padding:14px 20px;min-height:54px;border-bottom:1px solid #393548;background:#ffffff02}.deal{padding:16px 20px 19px;display:flex;flex-direction:column;gap:13px;flex:1;justify-content:space-between}.hero{display:flex;gap:17px;align-items:center}.hero h3{font-size:21px;line-height:1.4;margin-bottom:6px}.hero p{font-size:13px;color:#c5bbd2;line-height:1.65}.art{position:relative;display:grid;place-items:center;width:104px;height:104px;flex:none;background:radial-gradient(ellipse,#383344,#191725);border:1px solid #554c66;border-radius:5px;box-shadow:inset 0 0 0 3px #191622}
+.art:before,.art:after{position:absolute;content:'';width:9px;height:9px;border-color:var(--gold);border-style:solid}.art:before{left:-1px;top:-1px;border-width:2px 0 0 2px}.art:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}.art canvas{width:94%;height:94%;filter:drop-shadow(0 4px 2px #0007)}
+.quote{background:#151521;border:1px solid #353147;border-radius:5px;padding:10px 15px;display:flex;align-items:center}.quote>div{flex:1}.quote>div+div{padding-left:18px;border-left:1px solid #40394e}.quote strong{font-size:21px;display:block;line-height:1.28;margin-top:3px}.risk{display:flex;align-items:center;gap:7px;font-size:13px;color:#f2b4a6}.risk svg{width:16px;color:var(--red)}.bid{border-top:1px dashed #494158;padding-top:12px}.bid strong{font-size:21px;color:var(--gold)}.slider{display:flex;align-items:center;gap:13px;margin:9px 0}.slider button{padding:0;width:32px;height:30px;font-size:19px}.slider input{min-width:0;flex:1;appearance:none;height:6px;border-radius:4px;cursor:pointer;background:linear-gradient(to right,#ffc465 0 var(--pct),#49445b var(--pct) 100%)}input::-webkit-slider-thumb{appearance:none;width:14px;height:19px;background:#ffcb71;border:2px solid #ffe0a2;box-shadow:0 2px #814e34;border-radius:3px}input::-moz-range-thumb{background:#ffc465;width:14px;height:19px}
+.actions{display:grid;grid-template-columns:1fr 1.7fr;gap:11px}.actions button{height:46px;font-size:16px}.lower .cap{padding:12px 19px;border:0}.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 18px 17px}.slot{background:#14131f;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;height:112px;border:1px dashed #433b52;border-radius:6px;padding:3px;min-width:0}.slot.full{background:linear-gradient(#302d40,#242133);border:1px solid #545065;position:relative;font-size:13px}.slot.full:hover{border-color:var(--gold);background:#383145}.slot canvas{height:57px;width:57px}.slot b{font-size:13px}.slot.empty{color:#4d475f;font-size:23px}.slot .mark{position:absolute;right:5px;top:4px;color:var(--red);font-size:12px}.factions{padding:0 18px 14px;display:grid;gap:6px}.faction{padding:2px 0;display:flex;gap:10px;align-items:center;background:none;box-shadow:none;border:none;font-size:14px;text-align:left}.faction:hover{background:#ffffff08}.faction .rail{flex:1;height:6px;border-radius:1px;background:#3e394e;position:relative}.rail i{display:block;height:100%;background:currentColor}.rail:after{content:'';height:12px;width:2px;background:#b4a7bf;position:absolute;left:50%;top:-3px}.faction canvas{width:30px;height:30px}.faction b{width:33px;text-align:right}.faction span:last-child{font-size:12px;width:31px}
+dialog{background:#211f30;color:#f7f0f3;border:1px solid #645979;border-radius:9px;padding:0;width:min(510px,93vw);max-height:89dvh;box-shadow:0 22px 90px #040309aa}dialog::backdrop{background:#070610c9;backdrop-filter:blur(4px)}dialog .cap{position:sticky;top:0;background:#252235;z-index:2}dialog .square{width:30px;height:30px}.content{padding:19px 21px 23px}.content p{color:#c9c1d7;line-height:1.75;font-size:14px;margin:6px 0 13px}.content h3{color:var(--gold);margin-top:12px}.content>button{width:100%;margin-top:9px}.listing{padding:13px 0;border-bottom:1px solid #403c51}.listing strong{font-size:18px}.listing button{flex:none}.listing small{display:block}.content .hero{margin-bottom:14px}.content .hero h3{margin-top:0}.content .hero p{margin:0}.content .art{height:78px;width:78px}.notice{background:#161523;padding:12px 14px;border-left:3px solid var(--gold);margin:13px 0;font-size:14px}.content .ledger{font-size:14px;padding:10px 0;border-bottom:1px solid #393447}.ledger small{display:block}.total{font-size:24px}.end{text-align:center;padding:22px}.end canvas{width:84px;height:84px}.end p{max-width:340px;margin:14px auto}.end button{margin:6px}
+#toast{position:fixed;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 16px;text-align:center;max-width:95%;width:max-content;background:#30293e;color:#ffdf9d;border:1px solid #8e7150;border-radius:6px;box-shadow:0 6px 16px #0008;pointer-events:none}#toast:empty{display:none}
+@media(min-width:1001px) and (max-height:820px){.top{min-height:68px}main{padding-top:14px;padding-bottom:12px;gap:13px;width:min(1170px,95%)}.scene{aspect-ratio:2.27;min-height:270px}.cap{padding:10px 17px;min-height:44px}.deal{gap:8px;padding:12px 17px 15px}.dialogue{padding:12px 19px;min-height:96px}.dialogue p{margin-top:4px}.hero .art{width:90px;height:90px}.lower .cap{padding:8px 17px}.slot{height:99px}.factions{gap:2px}.bid{padding-top:8px}.quote{padding:7px 14px}.slot canvas{width:49px;height:49px}.slider{margin:5px 0}}
+@media(max-width:1100px){.top,.stats{gap:16px}.stat+.stat,.tools{padding-left:15px}.stat{gap:7px}.brand canvas{width:43px;height:43px}h1{font-size:24px}.slots{gap:6px;padding:0 11px 12px}.slot.full{font-size:12px}.tools{gap:5px}.slot canvas{width:49px;height:49px}}
+@media(max-width:950px){.top{flex-wrap:wrap;padding:11px 0;gap:11px}.stats{order:3;width:100%;justify-content:space-between;gap:5px}.stat+.stat{padding-left:10px}.tools{border:0}.stat canvas{width:26px;height:26px}.stat strong{font-size:17px}.heat{width:84px}.stat small{font-size:11px}.stat{gap:6px}.brand small{font-size:9px}.brand canvas{width:38px;height:38px}main{grid-template-columns:1fr;max-width:730px;gap:12px;padding:13px 0}.scene{min-height:0;aspect-ratio:2.12}.dialogue{padding:12px 15px;min-height:0}.dialogue p{font-size:15px;margin-top:4px}.clock,.turn{top:8px;font-size:12px;padding:4px 7px}.clock{left:8px}.turn{right:8px}.deal{gap:10px;padding:12px 15px}.cap{min-height:38px;padding:9px 15px}.hero .art{width:77px;height:77px}.hero h3{font-size:19px}.quote{padding:6px 13px}.bid{padding-top:7px}.slider{margin:5px 0}.actions button{height:43px}.tools button{height:34px}.lower .cap{padding:10px 13px}.slot{height:100px}.slot.full{font-size:12px}}
+@media(max-width:555px){.slots{grid-template-columns:repeat(3,1fr)}.tools .square{width:34px}.tools button{padding:5px 9px;font-size:13px}.top{gap:8px}.brand{gap:6px}.brand h1{font-size:21px}.brand small{letter-spacing:1.7px}.stat canvas{width:22px;height:22px}.stat+.stat{padding-left:6px}.stat strong{font-size:16px}.stat{gap:4px}.heat{width:72px}.risk{font-size:12px}h2,.dialogue h2{font-size:16px}.hero{gap:12px}.hero p{font-size:12px}.quote strong{font-size:18px}.scene{aspect-ratio:1.94}.turn i{width:6px;height:6px}.clock,.turn{font-size:11px}.dialogue p{font-size:14px}.actions{position:relative}.tag{font-size:11px}.content{padding:13px}.top .square svg{width:17px}.tools{padding:0}.tools .book span{display:none}.book{width:34px}.hero .art{width:70px;height:70px}}
+
+[hidden]{display:none!important}#home{min-height:100dvh;position:relative;display:grid;align-items:center;overflow:hidden;isolation:isolate;background:#100f20}
+#night{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:-3}
+#home:before,#home:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+#home:before{background:linear-gradient(90deg,#0d0c19f7 0%,#110e21ed 19%,#140e24b8 36%,transparent 64%),linear-gradient(0deg,#080617b3,transparent 25%,transparent 78%,#100b21aa),repeating-linear-gradient(transparent 0 3px,#08061730 3px 5px)}
+#home:after{background-image:repeating-linear-gradient(103deg,transparent 0 35px,#b6d4ff22 36px,transparent 37px 87px);mask-image:repeating-linear-gradient(0deg,transparent 0 32px,black 33px 42px,transparent 44px 100px);animation:rain .85s linear infinite;opacity:.65;inset:-120px}
+@keyframes rain{to{transform:translate(-23px,100px)}}
+.intro{margin:60px 0 66px 9vw;width:max-content}.intro h1{font-size:clamp(56px,6.6vw,120px);letter-spacing:.025em;line-height:1.3;text-shadow:0 .06em #8d493f,0 .11em #201324,0 0 35px #f4624738;font-weight:1000;transform:skewX(-5deg);color:#fff3d0}.intro h1 span{color:#ffbd51}
+.intro .seal{font:700 clamp(13px,1vw,19px) monospace;color:#ffc772;letter-spacing:4px;display:flex;align-items:center;gap:10px}.seal:before,.seal:after{content:'';width:36px;height:2px;background:#c87f4b}
+.intro p{color:#dfbdd1;font-size:15px;letter-spacing:3px;margin:20px 0 42px}
+.menu{display:grid;gap:13px;width:min(320px,32vw)}.menu button{background:#231e33ed;height:54px;border-radius:4px;border-color:#786079;font-size:17px;letter-spacing:1.5px;justify-content:flex-start;padding:0 22px;gap:12px}.menu button:hover{border-color:var(--gold);background:#43304a}.menu button.primary{background:#ffc365;color:#281725;border-color:#ffe196}.menu .primary:hover{background:#ffdc87}.menu small{margin-left:auto;font-size:13px;letter-spacing:0;color:#583121}.menu #resume{padding:0 14px}.introfoot{position:absolute;bottom:24px;left:9vw;color:#cfbacc;font-size:12px;letter-spacing:1px}.homeTools{position:absolute;right:4vw;top:4vh}.homeTools button{background:#1a172bd9}
+#quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 11px}#quick button{font-size:13px;padding:6px 11px;flex:1;white-space:nowrap}#quick button:nth-child(1){color:var(--gold);border-color:#86643f;background:#3c2e2c}#quick button:nth-child(2){color:var(--mint)}
+.rack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(var(--rows),44px);gap:3px}
+.cell,.goods{border-radius:3px;min-width:0;padding:0}.cell,.cell:disabled{background:#14121e;border:1px solid #373349;box-shadow:none;opacity:1;cursor:default}.cell:not(:disabled){cursor:pointer}.cell:not(:disabled):hover{border-color:var(--mint)}
+.goods{background:linear-gradient(135deg,#3b364e,#232333);border:1px solid #726386;min-height:0;position:relative;gap:4px;font-size:12px;line-height:1.48}.goods:hover,.goods.select{border-color:var(--gold)}.goods canvas{width:min(40px,100%);max-height:100%;aspect-ratio:1;object-fit:contain}.goods b{color:var(--gold);font-size:12px}.goods.hot{border-color:#bc6562;background:#432431}.goods.promised{border-color:var(--mint)}.goods em{position:absolute;right:2px;top:0;font-style:normal;color:var(--red);font-size:11px}.stockBody{padding:0 17px 14px}.story button{flex-direction:column;gap:1px;align-items:flex-start;text-align:left}.story button:disabled{opacity:.58}.story button small{font-weight:400}.story h3{color:var(--gold)}.story{justify-content:center;gap:17px}.story p{font-size:17px}.supplies{display:flex;gap:5px}.supplies button{font-size:12px;flex:1;flex-direction:column;padding:7px 2px}#find{width:100%;padding:10px;background:#11101b;border:1px solid #5a536d;border-radius:4px}.lower .cap{padding:9px 17px}.lower .cap .flex{gap:13px}.lower h2{font-size:16px}#groups .notice{margin:4px 17px 15px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}#groups .notice button{flex:none}.factions{gap:8px}.listing small{font-size:12px}
+@media(min-width:951px){.scene{min-height:275px;aspect-ratio:2.23}.dialogue{padding:12px 20px;min-height:104px}.top{min-height:71px}main{padding:16px 0;gap:15px}.deal{gap:10px;padding:12px 18px 15px}.hero .art{width:90px;height:90px}.cap{padding:10px 17px;min-height:48px}}
+@media(max-width:950px){#stock{grid-row:3}.homeTools{top:18px}.intro{margin-left:6vw}.menu{width:300px}.introfoot{left:6vw}.intro p{font-size:13px;letter-spacing:2px}.goods span{display:none}.rack{grid-template-rows:repeat(var(--rows),42px)}.stockBody{padding:0 10px 12px}.lower .cap{padding:8px 11px}.lower .cap .flex{gap:9px}.lower h2{font-size:14px}#quick{gap:4px}#quick button{font-size:12px;padding:6px}.story{gap:8px}.story button{padding:8px 12px}.tools{gap:5px}}
+@media(max-width:680px) and (orientation:portrait){#home{align-items:end}#night{height:62%;object-position:85% 50%}#home:before{background:linear-gradient(0deg,#110f1e 0%,#110f1e 39%,#110f1e88 53%,transparent 74%)}.intro{text-align:center;width:100%;margin:0 auto 9vh}.intro .seal{justify-content:center}.intro h1{font-size:14vw}.intro p{margin:13px 0 22px}.menu{width:82vw;margin:auto;gap:10px}.menu button{height:47px;font-size:16px}.introfoot{bottom:17px;left:0;width:100%;text-align:center}.intro .seal{display:none}}
+@media(max-width:540px){.tools button.square{width:30px;height:32px}.tools{gap:4px}.brand canvas{width:31px;height:31px}.brand h1{font-size:19px}.goods canvas{width:34px}.lower .cap button.flat{font-size:12px}.lower .cap .flex{gap:5px}.goods em{font-size:10px}.lower h2 svg{display:none}.content .goods span{display:none}.content .rack{grid-template-rows:repeat(var(--rows),36px)}.content .listing button{padding:8px 10px}.listing .flex{gap:5px}}
+dialog .goods span{display:none}dialog .goods canvas{max-width:35px}
+@media(max-height:570px) and (orientation:landscape){.intro{margin:18px 0 37px 7vw}.intro h1{font-size:46px}.intro p{margin:9px 0 12px}.menu{gap:5px;width:260px}.menu button{height:37px;font-size:14px}.introfoot{bottom:7px}}
+@media(prefers-reduced-motion:reduce){#home:after{animation:none}}
+.supplies{flex-wrap:wrap}.supplies button{min-width:80px}.intro .menu button{justify-content:center}#resume{justify-content:space-between}.goods canvas{pointer-events:none}#toast{bottom:8px} @media(max-width:480px){#quick button{font-size:11px}} 
+#display{grid-column:1/-1;display:flex;gap:16px;padding:13px 18px;align-items:center;background:linear-gradient(#292435,#211d2c);border-color:#624b4d}
+.showHead{display:flex;align-items:center;gap:16px}.showHead small{font-size:12px}.showHead h2{font-size:16px}.stands{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0}.stand{font-size:13px;height:62px;background:#14111f;border-color:#654e4d;box-shadow:inset 0 -5px #593139,inset 0 -7px #bd7950;min-width:0;gap:8px;text-align:left;padding:0 4px 5px}.stand.free{color:#b2a3b6;font-size:13px;font-weight:400}.stand b{font-size:13px}.stand small{font-size:10px}.stand canvas{width:46px;height:46px}.wait{height:46px;font-size:14px}.wait small{color:#5d3425}.goods.shown{border-color:#efad5c}.goods.shown em{color:#ffd376}.stand.free svg{width:16px}.stand:hover{background:#37273b}
+@media(max-width:950px){#display{display:grid;grid-template-columns:1fr auto;padding:10px;gap:7px}.stands{grid-column:1/-1;grid-row:2}.wait{height:32px;padding:4px 10px}.showHead small{display:none}#stock{grid-row:4}}
+@media(max-width:560px){.stand{height:89px;line-height:1.2;flex-direction:column;text-align:center;font-size:11px;gap:4px}.stand canvas{width:40px;height:40px}.stand.free{font-size:11px}.stand small{display:none}.stand b{font-size:11px}}
+@media(min-width:951px) and (max-height:920px){main{gap:11px;padding-top:12px}.scene{aspect-ratio:2.42;min-height:268px}.dialogue{min-height:86px;padding:9px 17px}.dialogue p{margin-top:3px;font-size:15px}.top{min-height:64px}.deal{gap:6px;padding:9px 16px 13px}.deal .art{width:78px;height:78px}.quote{padding:6px 10px}.bid{padding-top:5px}.slider{margin:4px 0}.cap{min-height:39px;padding:7px 16px}.actions button{height:41px}#display{padding:8px 14px}.stand{height:54px}.rack{grid-template-rows:repeat(var(--rows),36px)}.goods canvas{width:34px}.goods span{line-height:1.25}#quick{margin-bottom:6px}.lower .cap{padding:4px 14px}.stockBody{padding-bottom:8px}.factions{gap:4px;padding-bottom:6px}#groups .notice{padding:3px 10px;margin:0 14px 8px}}
+#trade:has([onclick="bargain()"]) .actions{display:flex;flex-wrap:wrap;gap:6px}#trade:has([onclick="bargain()"]) .actions button{flex:auto;font-size:14px;padding:6px}
+</style></head><body><section id="home"><canvas width="640" height="360" id="night" aria-label="雨中的下城当铺，街边挂着霓虹招牌"></canvas><div class="homeTools"><button id="introSound" aria-label="切换音效" class="square" onclick="toggleSound();this.innerHTML=icon(sound?'sound':'mute')"></button></div><div class="intro"><div class="seal">ZAUN PAWNSHOP</div><h1>祖安<span>当铺</span></h1><p>下城夜市 · 十二夜生存经营</p><div class="menu"><button class="primary" id="resume" onclick="enter()"></button><button id="begin" onclick="begin()"></button><button onclick="guide()"><span id="manual"></span>玩法说明</button></div></div><div class="introfoot">单人经营　/　<span id="storage">本机自动存档</span></div></section>
+<header><div class="top"><div class="brand"><canvas data-art="logo"></canvas><div><h1>祖安<span class="gold">当铺</span></h1><small>ZAUN PAWNSHOP</small></div></div><div class="stats" id="stats"></div><div class="tools"><button class="square" title="返回首页" aria-label="返回首页" onclick="homeScreen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21"/></svg></button><button class="book" id="book" onclick="ledger()" title="账本" aria-label="账本"></button><button class="square" id="sound" onclick="toggleSound()" title="声音"></button><button class="square" id="help" onclick="help()" aria-label="玩法与设置" title="玩法与设置"></button></div></div></header>
+<main><section id="shop" class="panel"><div class="scene"><canvas id="scene" width="400" height="204" aria-label="雨夜的下城当铺柜台"></canvas><div id="clock" class="clock"></div><div id="turn" class="turn"></div></div><div id="dialogue" class="dialogue"></div></section>
+<section id="trade" class="panel"></section>
+<section id="display" class="panel"></section><section class="panel lower" id="stock"></section>
+<section class="panel lower" id="groups"></section></main><dialog id="modal"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), modal=$('modal');
+const paths={book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14 M12 17v.2',sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',mute:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6 M16 15l6-6',moon:'M20 15A9 9 0 0 1 9 3A9 9 0 0 0 20 15Z',bag:'M3 8h18v13H3z M3 12l9 3 9-3 M8 8V5h8v3 M12 13v4',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M22 21v-2q0-3-4-4 M17 3q6 4 0 8',trade:'M3 7h17l-4-4 M21 17H4l4 4',alert:'M12 3L1.5 21h21z M12 9v5 M12 17v.4',x:'M6 6l12 12M6 18L18 6',check:'M4 12l5 5L20 5',next:'M4 12h16M14 6l6 6-6 6',sell:'M3 3h9l10 10-9 9L3 12z M8 8h.2',plus:'M12 4v16M4 12h16'};
+function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+
+// Integer scanlines keep the sprite edges crisp at all display scales.
+let c;const ink='#100f20',cream='#fff0bc',gold='#ffbd4f',cyan='#55efce',coral='#ff705f',purple='#bd97ff';
+function box(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function poly(col,...p){let ys=p.filter((_,i)=>i%2),n=p.length;for(let y=Math.min(...ys);y<Math.max(...ys);y++){let a=[];for(let i=0;i<n;i+=2){let j=(i+2)%n;if((p[i+1]>y)!=(p[j+1]>y))a.push(Math.round(p[i]+(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])))}a.sort((a,b)=>a-b);for(let i=0;i<a.length;i+=2)box(a[i],y,a[i+1]-a[i],1,col)}}
+function disc(x,y,r,col){for(let j=-r;j<=r;j++){let k=Math.round(Math.sqrt(r*r-j*j));box(x-k,y+j,2*k+1,1,col)}}
+function line(x,y,X,Y,col,w=1){let steps=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let i=0;i<=steps;i++)box(x+(X-x)*i/steps,y+(Y-y)*i/steps,w,w,col)}
+function glow(x,y,r,rgb,a=.5){let t=c.createRadialGradient(x,y,0,x,y,r);t.addColorStop(0,'rgba('+rgb+','+a+')');t.addColorStop(1,'rgba('+rgb+',0)');box(x-r,y-r,r*2,r*2,t)}
+function rnd(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+function art(k){return '<canvas data-art="'+k+'" width="40" height="40"></canvas>'}
+function paintArt(node,k){
+ c=node.getContext('2d');node.width=node.height=40;let A='#ab592e',B='#f9913e',C='#ffdb70',D='#985331',M='#3b3657',S='#857a95',T='#dedafa',G='#277573',L='#b6ffdf',P='#74589a';
+ function ring(x,y,r,a,b,d){disc(x,y,r+1,ink);disc(x,y,r,a);disc(x,y-1,r-1,b);disc(x,y,r-3,d)}
+ function bar(x,y,w,h,t,u){box(x-1,y-1,w+2,h+2,ink);box(x,y,w,h,t);box(x,y,w,1,u)}
+ function vial(x,y,a,b){bar(x-4,y,9,20,S,T);box(x-3,y+3,7,14,ink);box(x-2,y+4,5,12,a);box(x-2,y+6,2,8,b);box(x-4,y+18,9,2,M);bar(x-2,y-3,5,3,D,C)}
+ if(+k>=20&&+k<=23){let n=+k-20;for(let j=0;j<Math.max(n,1);j++)vial(20+11*(j-(Math.max(n,1)-1)/2),12+(j%2)*2,n?'#983fdd':G,n?'#ffaeff':L);glow(20,20,19,n?'191,60,255':'75,250,235',.36);return}if(+k>=100){districtIcon(+k);return}if(+k>=20){extraArt(+k);return}if(+k>=9){productIcon(+k);return}if(k==='logo'){
+ for(let j=0;j<3;j++){for(let side of [-1,1]){let x=side<0?1+j*3:29;bar(x,11+j*6,10-j*3,4,A,C);box(x,12+j*6,10-j*3,1,gold)}}
+ poly(ink,19,0,36,10,36,28,20,39,4,29,4,10);poly(B,19,2,34,11,34,27,20,37,6,28,6,11);poly(C,19,2,34,11,34,18,6,24,6,11);poly('#5f332b',19,5,31,13,31,26,20,33,9,26,9,13);poly(ink,20,7,30,13,30,24,20,31,10,24,10,13);disc(20,15,4,C);box(17,18,6,5,gold);box(15,22,10,3,B);box(13,25,14,2,C);box(18,12,3,2,cream);box(8,10,2,2,cream);box(31,25,2,3,cream)
+ }else if(k==='cash'){
+ for(let i=0;i<3;i++){bar(3,30-i*5,19,5,A,C);box(6,31-i*5,4,3,gold);box(15,31-i*5,2,2,B)}
+ ring(23,19,13,D,C,B);disc(23,18,8,'#d5782c');box(20,14,7,8,ink);box(21,15,5,6,D);box(15,10,5,2,cream);box(12,14,2,5,cream)
+ }else if(k==='rent'){bar(6,7,28,28,M,T);box(8,15,24,17,'#dcc7ae');box(7,8,26,6,coral);bar(12,4,3,6,S,T);bar(25,4,3,6,S,T);for(let i=0;i<3;i++)for(let j=0;j<2;j++)box(11+i*7,18+j*7,4,4,i===2?'#d34757':M)
+ }else if(k==='heat'){poly('#c34555',4,28,5,16,11,20,13,10,19,1,23,15,29,20,32,11,36,24,32,33,25,37,13,36);poly(coral,8,28,11,21,14,24,19,10,25,25,31,20,30,31,23,37,16,36);poly(C,14,31,20,20,24,28,26,33,21,37,17,36)
+ }else if(k==='g0'){poly('#2a7377',3,11,20,3,37,11,34,27,20,38,6,27);poly(cyan,6,12,20,6,34,12,31,26,20,34,9,26);poly('#182435',10,14,20,10,30,14,28,24,20,30,12,24);box(17,13,6,14,cyan);box(13,17,14,6,cyan)
+ }else if(k==='g1'){for(let i=0;i<8;i++){c.save();c.translate(20,20);c.rotate(i*Math.PI/4);box(-3,-17,6,10,'#f08b52');c.restore()}ring(20,20,13,D,'#ff9760','#472538');poly(gold,22,9,14,21,19,21,17,30,27,17,21,17)
+ }else if(k==='g2'){poly(P,1,19,11,6,20,11,29,6,39,19,20,36);poly(purple,2,19,20,11,38,19,20,30);poly(ink,6,19,20,15,34,19,20,26);disc(20,20,5,purple);box(19,16,2,7,ink);box(15,6,9,2,T)
+ }else if(k==0){
+ glow(20,19,19,'35,246,208',.24);
+ for(let side of [0,1]){let x=side?27:4;bar(x,10,8,21,'#763f32',gold);bar(x+1,13,6,13,'#302742',B);box(x+2,15,4,9,G);box(x+3,15,2,7,cyan);bar(x-1,25,10,4,A,C);bar(x+1,7,5,4,D,gold);box(x+2,5,3,2,C)}
+ bar(13,5,14,30,P,S);bar(15,3,10,5,A,C);bar(14,32,12,4,A,gold);box(17,34,6,2,C);
+ for(let i=0;i<8;i++){let x=Math.round(20+Math.sin(i*.785)*12),y=Math.round(20+Math.cos(i*.785)*12);bar(x-2,y-2,5,5,D,gold)}
+ ring(20,20,12,D,gold,M);ring(20,20,9,S,'#d9ab65',ink);disc(20,20,6,G);disc(20,19,5,'#25b69f');poly(cyan,20,13,25,19,20,26,15,19);poly('#e6fff5',20,14,22,18,19,22,17,19);box(8,16,2,6,cream);box(28,22,2,4,B);glow(20,19,11,'45,255,216',.41);box(32,5,1,7,cream);box(29,8,7,1,cream)
+ }else if(k==1){
+ bar(6,10,28,22,M,T);bar(10,7,16,4,P,T);box(9,13,22,13,ink);for(let x of [14,25])ring(x,19,4,G,cyan,ink);bar(11,28,17,3,P,S);box(11,13,17,2,T)
+ }else if(k==2){bar(13,4,14,5,G,T);bar(15,9,10,5,M,S);bar(9,14,22,20,G,L);box(11,20,18,11,cyan);box(12,16,3,13,L);box(19,20,3,10,ink);box(16,23,9,4,ink);bar(11,33,18,3,M,S)
+ }else if(k==3){bar(7,8,26,25,M,S);bar(10,11,20,13,ink,T);box(11,13,18,9,G);for(let i=0;i<6;i++)box(12+i*3,14+i%3,2,4,cyan);bar(12,27,8,3,P,T);disc(26,29,2,coral);line(12,7,17,1,S,2)
+ }else if(k==4){for(let i=0;i<7;i++){box(5+i*4,5,2,30,gold);box(5,5+i*4,30,2,gold)}bar(7,7,25,25,G,L);bar(12,12,15,15,M,purple);box(15,15,9,9,P);box(16,16,3,3,T);box(8,8,3,3,cyan)
+ }else if(k==5){bar(14,5,12,5,D,C);ring(20,22,14,D,C,ink);disc(20,21,10,'#ece1b7');line(20,21,15,17,ink,2);line(20,21,24,14,ink,2);disc(20,21,1,coral);for(let j of [11,29])box(j,21,2,1,D)
+ }else if(k==6){vial(10,12,'#9e4d99',purple);vial(29,12,'#9e4d99',purple);vial(20,8,'#e65066','#ffb48a');bar(5,26,29,5,M,S);box(17,26,6,3,B)
+ }else if(k==7){bar(6,11,28,18,D,C);bar(9,14,22,12,M,S);for(let x of [13,26])ring(x,20,6,A,B,ink);for(let x of [13,26]){disc(x,20,3,G);box(x-2,18,3,2,L)}bar(17,19,5,3,A,C)
+ }else{bar(9,6,22,28,D,C);bar(12,8,18,23,'#864052',coral);box(15,9,2,21,gold);box(20,13,7,3,T);box(20,18,5,1,T);box(20,26,7,2,A)}
+}
+const repaint=(root=document)=>root.querySelectorAll('canvas[data-art]').forEach(el=>paintArt(el,el.dataset.art));
+const scene=$('scene'),screen=scene.getContext('2d'),back=document.createElement('canvas');back.width=400;back.height=204;
+function wire(x,y,X,Y,bend,col,w){for(let i=x;i<=X;i++){let t=(i-x)/(X-x);box(i,y+(Y-y)*t+bend*4*t*(1-t),1,w,col)}}
+function letters(text,x,y,size,color){c.fillStyle=color;c.font='900 '+size+'px Microsoft YaHei, sans-serif';c.textAlign='center';c.fillText(text,x,y)}
+function drawShop(){
+ c=back.getContext('2d');let R=rnd(511),n=m=>Math.floor(R()*m),wood='#66353a',hot='#f38253';
+ box(0,0,400,204,'#281831');let sky=c.createLinearGradient(0,0,0,151);sky.addColorStop(0,'#2f2351');sky.addColorStop(.58,'#94518d');sky.addColorStop(1,'#ea7284');box(76,0,248,158,sky);
+ for(let layer=0;layer<3;layer++){
+ let x=65;while(x<322){let w=13+n(21),y=3+layer*35+n(41),h=165-y,col=['#513264','#3a2557','#231d40'][layer],accent=['#f8849e','#8751ac','#ff9f67','#4cc6d1','#ce4d98'][n(5)];
+ box(x,y,w,h,col);box(x,y,w,2,accent+'66');box(x+3,y-4,w/2,4,col);box(x+w*.6,y-19,1,19,col);box(x+w*.6,y-19,1,2,coral);
+ for(let i=x+2;i<x+w-2;i+=5)for(let j=y+5;j<160;j+=7){if(n(3))box(i,j,2+n(3),1+n(3),[accent+'aa',accent+'55','#16163566'][n(3)])}
+ box(x+w-4,y+2,3,h,'#19172c66');x+=w+2}}
+ for(let [x,y,w,h,hue] of [[112,45,14,54,'#ff5192'],[135,73,12,28,cyan],[255,25,10,54,'#b861ff'],[273,52,17,39,'#55efe4'],[156,37,11,27,'#ef64b5']]){
+ box(x-1,y-1,w+2,h+2,ink);box(x,y,w,h,hue);box(x+1,y+2,w-2,h-4,'#352344');for(let j=y+5;j<y+h-5;j+=8){box(x+3,j,w-6,1,hue);box(x+4,j+3,w-8,2,hue);box(x+w/2,j-1,1,7,hue)}
+ glow(x+w/2,y+h/2,h*.67,hue===cyan?'65,234,255':'215,56,170',.24)}
+ for(let y of [93,127,143]){box(80,y,236,3,'#17162e');box(80,y,230,1,'#b25682');for(let i=82;i<312;i+=18)box(i,y,2,12,'#191731')}
+ for(let i=0;i<3;i++)wire(90,19+i*3,300,8+i*5,34+i*4,'#251835',1);
+ for(let x of [84,147,240,305]){box(x,0,6,168,ink);box(x,0,1,158,'#795278');box(x+4,0,1,158,'#292340')}
+ box(72,0,240,8,ink);box(78,8,240,3,'#4a3143');box(78,11,240,3,'#25172f');
+ for(let side of [0,1]){
+ let x=side?304:0;box(x,0,96,172,'#171425');for(let j=0;j<4;j++){
+ let y=11+j*39;box(x,y,96,34,'#261a30');for(let i=0;i<7;i++){let a=x+4+i*13,h=7+n(22),w=7+n(6);let col=['#704444','#47415a','#9c4f44','#365054','#392c4c'][n(5)];
+ if(n(2)){box(a,y+33-h,w,h,col);box(a,y+33-h,w,2,'#b58164');box(a+1,y+36-h,2,h-4,'#ead3a022');box(a+3,y+40-h,w-4,3,'#211e33');box(a+2,y+29,3,1,gold)}
+ else{box(a+2,y+32-h,w-4,h,col);box(a+3,y+28-h,4,6,col);box(a+2,y+27-h,6,2,'#d08156');box(a+3,y+35-h,2,h-5,'#ac7c6988');box(a+3,y+26,w-5,4,'#ba875f')}}
+ box(x,y+33,96,7,ink);box(x,y+33,96,2,wood);box(x,y+33,96,1,'#ca7852');box(x+8,y+35,19,2,'#a15c50')}
+ box(x+(side?0:86),0,10,170,ink);box(x+(side?1:92),0,2,164,'#584057')}
+ // pipes, weathered shop sign
+ for(let x of [4,78,315,390]){box(x,0,5,162,'#463443');box(x+1,0,1,159,'#967060');for(let y of [26,82,124]){box(x-1,y,7,5,ink);box(x-1,y+1,7,2,'#70524c')}}
+ for(let i=0;i<4;i++)wire(0,-7+i*3,134,3,30+i*4,ink,2);
+ wire(241,-3,400,21,25,ink,3);wire(268,-7,398,37,22,ink,2);
+ box(27,28,39,62,ink);box(29,30,35,57,'#9e3946');box(31,32,31,53,'#311626');
+ for(let i=0;i<4;i++){let col=i===0?'#ffb263':'#fe573d';box(32,34+i*48,29,1,col);box(32+i*9,34,1,49,col)}
+ box(34,36,25,44,'#381823');glow(47,59,54,'255,55,22',.42);letters('当',47,68,25,'#ffbd71');box(37,76,18,1,hot);box(38,40,17,1,hot);
+ for(let x of [70,288]){let y=x===70?35:23;box(x,0,2,y,ink);box(x-4,y,10,6,'#553135');poly(ink,x-6,y+4,x+6,y+4,x+15,y+15,x-15,y+15);box(x-13,y+13,27,2,'#c57444');box(x-9,y+15,19,2,'#ffe395');box(x-4,y+17,9,3,cream);glow(x,y+18,41,'255,141,44',.45)}
+ // neon open sign
+ box(329,36,53,23,ink);box(330,37,51,21,'#229e99');box(331,38,49,19,'#112934');letters('OPEN',355,52,13,cyan);glow(354,46,38,'16,240,200',.21);
+ for(let [x,y] of [[14,99],[40,94],[352,88],[361,96]]){box(x,y,18,23,'#ae805e');box(x+6,y-1,5,3,'#82434e');for(let i=0;i<4;i++)box(x+2,y+4+i*4,6+n(8),1,'#694044')}
+ // side counter & desk machinery
+ box(0,151,400,53,ink);box(0,152,400,4,'#ad5240');box(0,152,400,1,'#ffb066');
+}
+function desk(){
+ let R=rnd(42),hot='#f38253';box(0,163,400,42,'#462634');box(0,164,400,33,'#884537');for(let i=0;i<180;i++)box(R()*400,165+R()*32,2+R()*33,1,R()>.6?'#e789504e':'#481f32a0');
+ for(let y of [164,179,194]){box(0,y,400,1,'#321e2a');box(0,y+1,400,1,'#df8250')}
+ box(0,198,400,7,ink);box(0,198,400,2,'#bb6441');box(0,200,400,1,'#754033');
+ // retro register
+ poly(ink,7,133,16,119,64,119,74,124,80,158,96,173,92,180,0,180);box(11,125,61,35,'#54435a');box(14,124,54,1,'#ad846b');box(15,128,51,26,'#241b31');box(18,130,45,20,'#123738');box(19,131,43,17,'#20524b');for(let j=0;j<6;j++)box(20,132+j*3,41,1,'#14383c');
+ for(let j=0;j<4;j++)box(24,134+j*3,7+R()*18,1,cyan);for(let j=0;j<6;j++)box(47+2*j,144-j%3*3,1,2+j%3*3,'#83f7b3');glow(41,140,30,'55,246,182',.25);
+ box(10,158,67,4,'#302336');box(1,163,85,12,'#483145');for(let j=0;j<3;j++)for(let i=0;i<13;i++)box(6+i*6-j,164+j*4,5,2,i==12?hot:'#ad856e');box(2,176,87,1,'#de8756');box(65,155,4,2,coral);
+ // ledger, pen and coins
+ poly('#361f2d',98,177,140,171,167,183,110,194);poly('#d5975c',97,174,142,170,161,181,111,190);poly('#f8d99e',96,172,143,168,161,180,111,188);
+ for(let j=0;j<5;j++)line(106+j*2,175+j*2,136+j*2,172+j*2,'#ab7156');
+ line(142,183,156,168,ink,2);line(142,183,145,180,gold);
+ for(let x of [254,265,274])for(let j=0;j<(x==265?5:2);j++){box(x,180-j*3,10,3,'#894423');box(x,179-j*3,10,1,gold);box(x+1,180-j*3,3,1,cream)}
+ // vintage brass bell
+ box(298,178,39,6,ink);box(301,176,34,4,'#b76739');disc(317,174,13,'#613339');disc(317,173,11,'#df8943');disc(314,172,8,'#ffc459');box(306,174,23,4,'#ab5b33');box(302,175,31,2,'#ffe58e');box(315,158,4,5,'#603144');box(312,157,10,3,gold);box(310,166,4,3,cream);box(300,181,35,4,ink);
+ // old radio and trailing cable
+ box(346,126,57,49,ink);box(349,129,51,39,'#714447');box(350,129,50,3,'#c47850');box(353,134,46,18,'#3c2937');for(let i=0;i<11;i++)box(354+i*4,136,2,14,'#8d604b');for(let x of [357,370,391]){disc(x,160,5,ink);disc(x,159,3,'#aa7657');box(x,156,1,3,cream)}
+ box(352,121,38,5,'#372438');box(357,118,30,4,'#b26c49');line(384,121,396,86,ink,2);wire(342,156,402,160,29,ink,3);
+}
+
+const palettes=[
+ ['#0d2431','#155058','#17887f','#41cbaa','#9effd7','#a44631','#e77637','#ffbc60'],
+ ['#24142f','#512143','#8c3556','#e25572','#ffb098','#273854','#456886','#8ae6eb'],
+ ['#251931','#3c3050','#664987','#a27ae2','#ecc2ff','#57274a','#aa4674','#ffa2b1'],
+ ['#282039','#4c4256','#948296','#d3c6b1','#fff2ce','#38325d','#6454a0','#d997fe'],
+ ['#201830','#502c37','#994839','#f59147','#ffd597','#144e57','#27928b','#7ff6c9'],
+ ['#191a33','#273150','#375789','#6994d6','#9ddfff','#74485a','#bc6b61','#ffb594']];
+function visitor(k,t){
+ const [d,a,b,h,l,r,j,g]=palettes[k],dark='#18142a',sl='#32263e',light='#5a4860',skin=k==1||k==4?'#d58462':'#ffb681',shadow=k==1||k==4?'#904457':'#c36858',deep='#863f50',edge='#ffac75';
+ c.save();c.translate(201,Math.round(Math.sin(t/720)*.75));
+ function P(col,...pts){poly(col,...pts)}
+ // layered jacket
+ P(ink,-62,177,-56,137,-47,121,-30,112,-33,99,-24,94,23,95,33,100,29,113,48,122,57,135,64,177);
+ P(sl,-58,174,-52,134,-44,123,-21,116,18,112,43,122,54,136,59,174);
+ P(r,-57,167,-51,134,-43,123,-31,120,-29,142,-38,167);P(j,-52,146,-51,134,-44,125,-33,120,-32,126,-44,131);P(g,-51,135,-44,124,-33,120,-42,127);P(j,30,117,45,124,53,136,58,166,47,153,41,131,30,126);
+ P(r,36,129,47,135,51,150,46,144,43,157,33,143);P(g,38,122,45,125,53,137,46,131);
+ for(let side of [-1,1]){c.save();c.scale(side,1);P(ink,24,118,35,122,29,144,37,160,29,172,15,153);line(28,124,20,147,light,3);line(28,123,22,143,'#8b5e58');box(39,139,9,6,ink);box(40,140,7,2,g);box(41,143,3,1,j);c.restore()}
+ P(ink,-19,125,0,130,21,122,18,175,-23,175);P(sl,-16,134,-4,143,19,135,12,158,2,162,-16,152);line(3,139,3,171,g);box(-7,150,18,4,'#121126');box(4,151,8,2,cyan);
+ // collar
+ P(ink,-38,103,-21,99,23,96,38,102,31,121,11,140,-12,139,-32,123);
+ P(r,-35,105,-17,105,17,100,34,104,28,118,9,136,-10,136,-29,121);
+ P(j,-34,105,-14,109,12,108,33,102,31,110,24,117,10,122,-11,123,-29,115);
+ P(g,-34,105,-24,104,-12,109,-26,108,-31,110);line(21,108,33,103,g,2);
+ P(ink,-25,107,-14,97,17,97,29,105,22,114,6,123,-9,121,-23,115);
+ P(shadow,-11,93,12,96,13,110,3,118,-8,113);
+ c.save();c.translate(0,Math.round(Math.sin(t/860)));
+ if(k%2===1){P(d,-34,66,30,53,40,107,48,125,32,117,23,101,-30,110,-41,133,-40,87);P(b,30,68,35,87,42,114,34,104);P(h,-33,78,-36,116,-30,103)}
+ // face & jaw
+ P(ink,-29,54,17,46,29,63,26,93,15,107,3,113,-5,113,-21,103,-29,88);
+ P(deep,-26,67,20,58,25,85,21,96,12,106,1,110,-13,105,-22,96);
+ P(shadow,-23,63,20,59,24,83,17,100,5,109,0,109,-15,100,-22,88);
+ P(skin,-18,72,17,62,22,78,20,91,14,102,5,109,0,109,-10,102,-15,92);
+ P(shadow,-20,68,24,68,21,78,18,74,10,81,11,75,-3,82,-1,74,-13,83,-16,88);
+ P(deep,-23,85,-19,90,-11,99,-18,95);
+ P(shadow,2,86,1,95,6,96,3,93);box(3,94,2,1,'#ffdf96');
+ for(let side of [-1,1]){
+ c.save();c.scale(side,1);
+ P(dark,5,81,11,77,19,76,18,78,10,79);box(8,85,11,3,deep);
+ if(t%4250>128){P('#fff0cc',6,85,18,83,16,89,10,90,7,88);box(9,84,6,6,ink);box(10,86,4,3,k===0?gold:l);box(11,84,2,4,ink);box(12,85,2,1,cream);line(7,85,18,82,dark,2);box(17,83,3,1,ink);box(8,91,6,1,shadow)}
+ else line(7,87,17,86,dark,2);c.restore()}
+ line(-3,101,5,101,deep);line(5,101,9,99,deep);box(2,104,4,1,'#f5976c');
+ line(13,95,19,91,shadow);line(15,96,20,93,deep);
+ if(k===3||k===4){P('#392235',-17,94,-4,105,0,106,7,105,18,96,14,106,4,113,-5,113,-13,106);box(-5,99,14,2,a);box(-1,108,7,2,b)}
+ // earpiece
+ disc(-26,85,9,ink);disc(-26,85,7,light);disc(-25,85,6,dark);disc(-25,85,4,b);box(-28,82,4,3,l);line(-26,92,-21,98,ink,2);box(-23,96,3,5,g);
+ // hair silhouette and choppy locks
+ P(ink,-29,87,-36,77,-33,72,-44,74,-36,64,-42,62,-32,53,-37,48,-25,47,-26,39,-13,40,-8,29,-2,35,6,26,12,35,26,33,24,40,34,43,30,48,40,54,32,59,38,68,31,67,34,81,25,78,21,91,17,70,8,78,11,66,-5,82,-5,72,-21,86,-20,74);
+ P(a,-30,82,-31,69,-39,70,-32,63,-38,61,-28,53,-32,50,-21,49,-22,42,-10,43,-7,35,-3,39,6,31,9,39,23,36,21,42,30,44,27,50,36,54,29,59,34,65,28,63,31,76,25,73,22,82,18,65,12,73,14,62,-2,76,-1,68,-18,80,-16,68);
+ P(b,-32,66,-24,58,-34,61,-24,52,-29,51,-19,49,-19,44,-7,46,-5,39,1,42,6,34,8,43,20,38,17,45,27,45,24,52,33,54,26,57,30,62,24,61,27,71,20,64,18,58,10,67,12,58,-6,72,-3,61,-21,75,-18,64);
+ P(h,-33,59,-19,51,-24,51,-15,47,-6,48,6,36,5,45,16,41,10,49,22,47,17,51,29,55,16,54,20,59,9,55,3,63,5,55,-11,68,-6,58,-23,68,-18,59);
+ P(l,-26,56,-14,50,-7,51,-12,54);P(l,-10,48,4,39,0,47);P(l,6,51,15,46,12,51);line(-28,65,-20,60,h,2);line(21,51,29,54,l);line(21,64,24,70,h);
+ if(k%3===0){
+ line(-33,46,29,59,ink,5);for(let x of [-16,9]){let y=x<0?48:46;disc(x,y,12,ink);disc(x,y,10,'#a66445');disc(x,y-1,9,'#ffd27b');disc(x,y,8,ink);disc(x,y,6,'#284757');P('#278890',x-5,y-1,x,y-5,x+5,y-2,x+3,y+3,x-1,y+5);line(x-5,y,x+1,y-5,LIGHT,2);box(x+3,y+1,2,2,cyan);box(x-8,y+6,6,2,'#bd704d')}
+ box(-6,46,5,4,'#ab704b');box(-6,46,5,1,gold)
+ }else if(k===2||k===4){
+ P(ink,-41,62,-30,40,-16,30,16,30,29,40,35,57,44,66,-43,66);
+ P(sl,-36,60,-28,42,-15,33,15,33,26,43,31,59);box(-32,54,62,6,b);box(-41,60,81,4,d);box(-38,60,75,1,h);box(-5,47,9,12,g);box(-3,49,5,7,d)
+ }else{disc(-24,58,6,ink);disc(-24,58,4,g);box(-26,56,3,2,cream);line(-31,55,-18,64,l,2)}
+ c.restore();
+ // resting sleeves and fingerless gloves
+ for(let side of [-1,1]){c.save();c.scale(side,1);P(ink,5,165,15,151,29,151,38,143,56,148,63,159,59,168,10,169);P(r,30,165,37,146,54,149,60,158,55,165);P(j,40,148,52,151,57,156,47,154,39,161);line(38,148,51,150,g);P(sl,7,163,16,154,27,154,34,161,32,166,9,166);line(28,152,34,165,light,3);for(let i=0;i<3;i++){box(9+i*6,161-i,5,5,shadow);box(10+i*6,161-i,4,2,skin)}c.restore()}
+ c.restore()
+}
+function portrait(k,t){
+ if(!k)return visitor(0,t);
+ c.save();c.translate(200,Math.round(Math.sin(t/840+k)));const P=poly,B=box,D=disc,L=line,I='#100e1d',U='#2d243a',white='#ffe4c1',blink=t%5100<110;
+ function both(fn){for(let s of [-1,1]){c.save();c.scale(s,1);fn(s);c.restore()}}
+ function pupil(x,y,w,iris,skew=0){
+ if(!blink){P(white,x-w,y,x+w,y+skew,x+w-2,y+5,x-w+2,y+5);B(x-3,y,6,6,I);B(x-2,y+3,4,2,iris);B(x,y+1,2,2,'#fff');L(x-w-1,y,x+w,y+skew,I,2)}
+ else L(x-w,y+3,x+w,y+3,I,2)
+ }
+ function stud(x,y){D(x,y,3,I);D(x,y,2,gold);B(x-1,y-1,2,1,white)}
+ function plait(x,y,hue){for(let i=0;i<6;i++){let u=x+(i%2)*3;D(u,y+i*8,7,I);D(u,y+i*8,5,hue);L(u-4,y+i*8-3,u+2,y+i*8+1,'#ff9871',2)}B(x-3,y+43,10,4,gold)}
+ let coat=[null,'#622a3b','#3c2254','#574348','#165258','#384778'][k],trim=[null,'#ffc15d','#ce8bf4','#bc8860','#64e1bf','#86c9fa'][k];
+ let w=[0,56,49,64,75,46][k];
+ both(()=>{P(I,-3,98,20,98,w-9,122,w,145,w+4,175,-3,175);P(coat,-2,102,19,102,w-12,124,w-2,160,w,171,-2,171);L(w-10,125,w-3,149,trim,2);P(U,21,110,w-19,128,w-27,136,36,156,7,163);L(24,113,12,149,I,3);B(30,133,5,8,trim)});
+ if(k===1){ // red, asymmetrical undercut, strong brow, silver nose ring
+ let red='#b93653',pink='#ff6273',skin='#d38158';
+ P(I,-54,106,-41,60,-28,37,-49,39,-34,26,-13,22,0,27,15,23,39,38,45,65,39,105,49,131,13,112,-36,128);
+ P('#641f43',-50,108,-39,64,-30,42,-12,27,11,32,36,46,40,93,45,121,16,109,-36,122);
+ B(-15,98,31,22,'#8d3e3c');P(I,-34,57,-13,37,29,48,32,85,19,107,5,116,-14,108,-31,90);
+ P('#99413f',-29,57,26,52,28,85,18,104,4,112,-13,104,-27,87);P(skin,-20,67,23,53,26,86,16,103,4,111,-10,102,-19,90);
+ P(red,-49,84,-38,52,-45,53,-26,33,0,26,19,34,33,41,-5,66,-29,89,-34,110,-35,78);
+ P(pink,-39,64,-31,45,-15,35,8,32,20,38,-8,49,-24,68,-15,52);L(-33,48,-16,36,'#ffb278',3);L(5,42,-27,70,'#e84454',4);
+ P('#351e32',11,53,26,40,37,55,35,78,27,68);L(24,55,33,60,pink,2);L(23,60,32,65,pink,2);
+ P(I,-17,73,-14,69,-3,75,-4,77);P(I,7,74,19,68,23,71,7,77);
+ pupil(-9,81,7,gold,1);pupil(14,81,7,gold,-2);L(2,81,4,91,'#964240',2);D(3,93,2,gold);B(2,91,3,2,skin);L(-4,99,7,99,'#7b233f',2);L(7,99,12,96,'#7b233f');L(16,88,21,95,'#994137',2);stud(29,85);stud(32,93);plait(-32,92,red);
+ P(I,-19,111,0,121,23,106,36,121,8,146,-23,134);P('#e78543',-13,118,1,125,24,112,30,120,8,140,-20,132);L(-14,126,8,134,gold,2);B(13,145,24,9,I);B(16,147,17,2,pink)
+ }else if(k===2){ // sharp, long face, tailored hat, monocle, curled moustache
+ P(I,-43,61,-30,29,16,26,33,50,28,99,10,122,-10,116,-33,94);
+ P('#c0857a',-27,58,26,55,25,93,10,117,-9,111,-26,90);P('#f4bf94',-12,60,25,57,22,92,11,110,6,113,-10,98);
+ P('#422639',-28,63,-8,62,-17,83,-25,92);P('#81405e',7,69,28,66,18,76);
+ L(2,76,8,93,'#994b52',2);L(9,93,2,94,'#844458',2);P(I,6,77,13,71,24,70,19,74);pupil(15,80,6,purple,-1);D(-11,82,12,I);D(-11,82,10,gold);D(-11,82,8,'#342453');L(-17,82,-9,75,'#a98bed',3);B(-11,84,6,2,'#df98ff');L(-20,89,-24,112,gold);L(-24,112,-16,126,gold);
+ P(I,2,95,-4,94,-16,99,-24,94,-21,101,-12,104,2,99,11,103,21,99,24,93,17,98,10,95);
+ P(I,-4,107,12,106,5,123);P('#523362',2,109,8,109,5,118);
+ P(I,-57,62,-34,52,-30,19,21,12,35,47,57,51,34,60,-34,69);P('#39274d',-29,49,-26,22,19,17,29,46);P('#563765',-24,43,-22,23,-5,21,-1,42);P('#9b4377',-31,44,29,37,31,48,-32,55);L(-47,61,48,52,'#89648c',2);stud(19,44);
+ P('#e7cdb2',-15,111,1,124,20,111,3,156);P('#932e55',-19,120,-2,126,18,117,19,136,2,132,-17,141);stud(1,130)
+ }else if(k===3){ // gray fisherman with wool cap and white beard
+ let wool='#60333c',beard='#c5aaa1';
+ P(I,-40,73,-29,39,0,31,29,43,39,71,34,107,22,126,5,134,-20,127,-35,104);
+ D(-32,81,9,'#995449');D(31,81,8,'#9f5847');P('#a6594a',-32,62,29,57,32,83,22,110,-22,113,-31,88);P('#ec9f6c',-26,62,28,59,27,87,15,102,-21,98);
+ both(()=>{P(beard,4,75,13,66,26,70,27,74,14,72,6,77);L(8,81,22,80,I,2);B(15,81,3,3,I);L(12,87,23,85,'#a9594a');P(beard,21,97,32,80,31,108,23,122,10,126,0,131,0,112);L(28,94,23,110,white,2);L(18,110,13,120,'#83687a',2);L(8,65,18,64,'#a4524a')});
+ P('#b85b48',-9,94,-4,79,3,78,11,92,4,98);B(-3,86,7,4,'#ffd599');P(I,-19,103,1,98,19,102,8,115,-9,113);P(white,0,97,-12,94,-25,103,-12,102,-2,100,12,104,24,103,11,95);P(beard,-10,111,9,111,4,127,-4,128);
+ D(-4,50,35,I);D(-4,50,32,wool);B(-39,46,77,18,I);B(-37,48,73,13,'#a64b3b');for(let x=-35;x<35;x+=5)B(x,49,2,10,'#753647');B(-37,60,73,2,'#e79256');B(7,46,16,13,'#302035');B(10,50,10,3,cream);
+ both(()=>{P('#493341',17,124,35,104,46,116,32,129,39,137,14,157);L(35,108,23,126,trim,3);stud(28,135)})
+ }else if(k===4){ // broad foundry foreman, shaven head, weld visor and respirator
+ D(0,75,45,I);D(0,75,41,'#874749');D(4,73,36,'#ba6545');P('#874749',-39,72,37,71,36,113,22,125,-21,125,-36,111);
+ P('#d68a57',-29,63,33,59,30,95,-24,91);both(()=>{B(32,61,12,36,I);B(35,65,7,28,'#51747a');B(37,74,6,10,cyan);L(9,73,28,68,I,5);L(10,81,25,79,I,3);B(16,82,5,2,cream);B(18,82,2,3,I)});
+ P(I,-43,65,-41,43,-24,25,23,25,41,42,43,64);P('#ac5c32',-40,60,-35,41,-22,28,23,28,37,44,39,60);B(-38,54,76,7,gold);B(-25,33,50,22,I);B(-22,36,44,15,'#285360');P('#4aa593',-21,47,-9,36,10,36,-5,48);L(-10,48,0,37,cyan,2);B(-48,61,96,5,I);
+ P(I,-32,95,0,87,33,95,29,118,0,132,-29,117);P('#47516a',-21,99,0,90,23,99,14,119,0,126,-16,117);for(let i=0;i<4;i++)B(-9+i,101+i*5,19-i*2,3,I);
+ both(()=>{D(25,109,13,I);D(25,109,10,'#678786');D(25,109,7,'#193441');B(21,106,9,2,cyan);B(21,111,9,2,cyan);P('#233449',42,110,63,121,70,143,38,136);L(44,112,61,124,'#8bf1c7',3);B(38,142,13,5,gold)})
+ }else{ // indigo courier, round glasses, split fringe and twin buns
+ let hair='#303363',bright='#6689cc';
+ both(()=>{D(32,41,19,I);D(32,41,16,hair);D(31,39,11,'#47497a');L(29,32,39,42,bright,3);B(24,49,19,5,'#ff8c81');P(hair,27,49,43,74,39,118,31,109,22,132,23,77)});
+ D(0,68,38,I);D(0,68,35,hair);P('#b97064',-28,62,27,66,27,91,12,111,0,115,-20,104,-28,92);P('#ffceb1',-21,63,22,68,24,92,11,109,1,112,-16,103,-24,90);
+ both(()=>{pupil(13,81,7,'#71eae0',-1);D(14,84,14,I);D(14,84,12,'#bb786e');D(14,84,11,'#ffcfb1');pupil(14,81,7,'#4abebf',-1);L(6,80,13,74,'#fff9dc',2);B(14,90,7,2,'#f99183');B(26,90,3,10,gold)});
+ B(-2,82,5,2,I);B(-3,102,6,2,'#853c57');B(-1,96,3,1,'#d78873');
+ P(hair,-31,72,-14,44,10,42,33,59,28,81,18,63,17,74,7,66,0,79,-3,61,-11,72,-11,61,-24,76);P(bright,-29,60,-19,46,-4,42,-18,52,-11,51,-25,64);L(8,47,19,55,bright,3);L(-30,57,-20,65,gold,2);L(-29,62,-21,69,gold,2);
+ P('#8b3e61',-28,106,-8,116,31,105,26,129,-14,135,-29,124);P('#f07775',-27,109,-10,119,28,110,12,122,-11,127);L(-14,132,-30,163,'#fc9880',6)
+ }
+ both(()=>{P(I,6,166,16,151,31,148,w-8,142,w,159,w,170,8,170);P(coat,25,164,35,150,w-8,146,w-3,163);L(31,152,w-9,146,trim,3);B(10,158,18,7,'#744554');for(let i=0;i<3;i++)B(10+i*6,160-i,5,5,k===4?'#667687':'#ecab80')});
+ c.restore()
+}
+
+const LIGHT='#97ffdd';drawShop();
+let frame=0;
+function animate(t){
+ requestAnimationFrame(animate);if(home||document.hidden||(modal.open&&frame>0)||t-frame<65)return;frame=t;
+ c=screen;c.drawImage(back,0,0);
+ for(let i=0;i<96;i++){let y=((t*(.073+i%4*.018)+i*43)%159)|0,x=(103+i*37%194)-(y/9|0);line(x,y,x-1,y+5+i%4,'#a6cbec47')}
+ if(S.night%2===0){box(91,0,216,153,'#123b653a')}
+ if(S.customer&&S.phase==='open')portrait(S.customer.look,t);
+ desk();if(S.customer&&S.phase==='open'){let a=$('piece');if(a){if(isShimmer(S.customer))glow(201,170,40,"200,67,255",.53+.1*Math.sin(t/350));c.drawImage(a,182,154,38,38)}}
+ glow(10,172,100,'255,99,30',.12);glow(369,65,88,'120,46,200',.13);
+}
+
+const F=['街坊互助会','赤炉工会','夜幕商团'],colors=[cyan,'#ff995c',purple],names=['阿澈','红隼','鹭老板','老秦','阿照','小靛'];
+const items=[
+ ['海克斯核心',180,'外壳的编号被磨掉了，缝里还夹着工会的红封蜡。',1],
+ ['幻音磁带',74,'旧电台的限量母带，街坊里有人一直在找。',0],
+ ['净水滤芯',98,'下层水站通用的滤芯，封条完好。',0],
+ ['短波电台',132,'码头夜班用的老机器，还能收到远处的汽笛声。',1],
+ ['记忆芯片',164,'小小一片，存得下整座街区的账。',2],
+ ['镀金怀表',122,'表背刻着两个人的名字，秒针还在走。',0],
+ ['萤光试剂',142,'密封玻璃管在暗处泛光，商团按箱收。',2],
+ ['焊工风镜',88,'铜框上沾了些许铁屑，换个镜片还能用。',1],
+ ['烫金账簿',110,'几页旧账夹着船行收据，墨还没干。',2]];
+const lines=[
+ ['刚从旧楼搬下来，家里塞不下了。你给个实在价，我也少跑两条街。','上个月借的房租今天得还。你瞧瞧，这成色总不能当废铁收吧？','这东西放我手里也是吃灰。合适就拿走，咱俩都省心。'],
+ ['师傅让我把这件换成现钱。明早开工之前，得先把欠的电费补上。','厂里清库，分到手的就这一个。你要是收，我下回还来。','跑了三家都嫌旧。你听听这动静，好着呢。'],
+ ['上城的客人临时改了主意。货是真的，你慢慢验。','我等会儿还得赶末班车。这价钱，街口可没人给得了。','朋友托我带的，没用上。你这儿还缺货吗？']];
+const shady=['码头捡的。你要问是哪条船，我可就记不清了。','票据？那张纸可比这玩意儿还烫手。咱就谈价吧。','这单别往外说。天一亮，兴许就有人拿着画报来找了。','路上掉了点东西，正好掉进我包里了。你收不收？'];
+const key='zaPawn.1',fmt=v=>'₡ '+Math.round(v).toLocaleString('en-US'),sign=v=>v>0?'+'+v:String(v),rand=n=>Math.floor(Math.random()*n),one=a=>a[rand(a.length)],lim=(x,a,b)=>Math.min(b,Math.max(a,x)),tag=(s,col)=>'<span class="tag" style="color:'+col+'">'+s+'</span>';
+let sound=false,audio,tid,storageOK=true,S;
+function beep(freq=540,d=.095){
+ if(!sound)return;
+ try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.095,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch{}
+}
+function toggleSound(){sound=!sound;$('sound').innerHTML=icon(sound?'sound':'mute');$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效');beep();save()}
+function toast(s){clearTimeout(tid);$('toast').textContent=s;tid=setTimeout(()=>$('toast').textContent='',3100)}
+function save(){try{localStorage.setItem(key,JSON.stringify({S,sound}))}catch{storageOK=false}}
+function log(s){S.logs.unshift([S.night,s]);S.logs.length=Math.min(100,S.logs.length)}
+function rep(i,n){S.rep[i]=lim(S.rep[i]+n,-50,50)}
+function heat(n){S.heat=lim(S.heat+n,0,100)}
+const rent=()=>Math.round(325*Math.pow(1.26,Math.floor((S.night-1)/3))),left=()=>2-(S.night-1)%3,expense=()=>S.tools[2]?24:38;
+const careers=['水商','拆装匠','鉴定师','老店主'];
+function opening(){
+ openBox('接手当铺 · 挑一门手艺','<p>柜里有两件旧货，怀表已经摆在窗前。三夜后房东来收第一笔租金。</p>'+[ [20,320,'带一台净水器和一瓶成品。工坊备料，隔夜取水，卖给街坊。'],[9,350,'另带两件散料。装配、精工所需时间少一格，至少一格。'],[5,390,'自带放大镜，每笔收当都能免费验货。'] ].map(([id,m,d],i)=>'<div class="between listing"><div class="flex">'+art(id)+'<div><b class="gold">'+careers[i]+'　'+fmt(m)+'</b><small>'+d+'</small></div></div><button class="primary" onclick="fresh('+i+');enter()">选定</button></div>').join('')+'<small>其他手艺也能购置净水器和放大镜。选定后开始新存档。</small>',S?.phase==='lost'||S?.phase==='win')
+}
+function waterPanel(){
+ let w=S.water,n=w.level,cost=n?165:115,tip=n?'每夜可净化 '+n+' 瓶。雨水免费，每瓶滤材和电费共 ₡ 19。':'买下第一台净水器就能接屋檐的雨水。';
+ return '<div class="listing flex">'+art(20)+'<div><b>屋顶净水器　'+n+' / 3 台</b><small>'+tip+'</small></div></div><p>储罐 '+w.tank+' / 6　今夜已备料 '+w.queue+' / '+n+'　每瓶估值 ₡ 64</p><button '+(w.tank?'class="primary"':'disabled')+' onclick="waterOp(0)">取一瓶入库</button><button '+(w.queue<n&&w.tank+w.queue<6&&S.cash>=19?'class="primary"':'disabled')+' onclick="waterOp(1)">备一瓶料 · ₡ 19</button>'+(n<3?'<button '+(S.cash<cost?'disabled':'')+' onclick="waterOp(2)">添置净水器 · '+fmt(cost)+'</button>':'')+'<small>打烊后净化，次夜手动取货并标价。储罐满后必须先取货。</small>'
+}
+function waterOp(i){
+ let w=S.water,cost=w.level?165:115;
+ if(i===0){if(!w.tank)return;let p=plain(20,19);if(!put(p))return $('workTip').textContent='库存已满，净水留在储罐。';w.tank--;S.stock.push(p);log('取出一瓶净水')}
+ if(i===1){if(w.queue>=w.level||w.queue+w.tank>=6||S.cash<19)return;S.cash-=19;w.queue++;log('净水备料 −19')}
+ if(i===2){if(S.cash<cost||w.level>=3)return;S.cash-=cost;w.level++;log('添置净水器 −'+cost)}
+ refresh();bench(3)
+}
+function contacts(){
+ let favors=['再引一拨路人','工坊赶工一格','商团关系 +4','风声 −8','送一枚铜线圈','净水备料一瓶'];
+ openBox('常客名片 · '+careers[S.career],'<p>和同一个人做成两笔生意，就能拿到名片。每夜可请一位熟人帮忙。</p>'+names.map((name,i)=>'<div class="between listing"><div class="flex"><canvas class="face" width="116" height="116" style="width:58px;height:58px;background:#191621"></canvas><div><b>'+name+' · '+['跑街','井工','商团掮客','记工员','机修师','水站学徒'][i]+'</b><small>'+favors[i]+' · 成交 '+S.contacts[i]+' 次</small></div></div><button '+(S.contacts[i]<2||S.called||(!i&&S.walks>=3)?'disabled':'')+' onclick="callFriend('+i+')">'+(S.contacts[i]<2?'未结识':S.called?'明晚再来':'打电话')+'</button></div>').join('')+'<p id="callTip"></p>');
+ modal.querySelectorAll('.face').forEach((el,i)=>{c=el.getContext('2d');c.translate(-142,-22);portrait(i,800)})
+}
+function callFriend(i){
+ if(S.called||S.contacts[i]<2)return;
+ if(i===0){if(S.walks>=3)return;S.walks++}
+ if(i===1){if(!S.work.some(m=>m?.wait))return $('callTip').textContent='机台没有在加工的货。';advanceWork(1)}
+ if(i===2)rep(2,4);if(i===3)heat(-8);
+ if(i===4){let p=plain(9);if(!put(p))return $('callTip').textContent='仓库没有空位。';S.stock.push(p)}
+ if(i===5){let w=S.water;if(w.queue>=w.level||w.queue+w.tank>=6)return $('callTip').textContent='需要空闲的净水器和储罐。';w.queue++}
+ S.called=true;log(names[i]+'帮了一回忙。');closeBox();refresh();toast('已请'+names[i]+'帮忙')
+}
+function stash(i){
+ let p=S.stock[i];if(!p?.dirty||p.price)return;
+ if(!p.hidden&&S.stock.some(a=>a.hidden))return $('itemTip').textContent='暗格已满，先取出里面的货。';
+ p.hidden=!p.hidden;closeBox();refresh()
+}
+function isShimmer(p){return p&&p.id>=21&&p.id<=23}
+function nightMarket(){
+ if(S.embargo>=S.night)return openBox('后巷落锁','<p>答应红隼暂停进货。第 '+(S.embargo+1)+' 夜重开。</p>');
+ let id=21+(S.night-1)%3,cost=items[id][1]*.6;
+ openBox('后巷 · 微光生意','<div class="hero" style="background:linear-gradient(110deg,#482558,transparent);padding:12px"><div class="art">'+art(id)+'</div><div><h3 style="color:#efa8ff">'+items[id][0]+'</h3><small>'+items[id][2]+'</small></div></div><p>'+(S.glowSold?'后巷的紫婆敲了敲窗框。“昨天有人问你这儿还有没有。要不要留一管？”':'后巷的紫婆撩开雨衣。“上夜班的管它叫第二口气。后半夜，你看谁的眼睛还是紫的。”')+'</p><div class="notice">收货风声 +12 · 每拨客人经过 +5<br>成交风声 +23，街坊关系 −9，工会关系 −4。<br>查铺会没收最贵的一件外露灰货。库存里可藏一件，罚款照付。</div><button class="primary" '+(S.glowDay===S.night||S.cash<cost?'disabled':'')+' onclick="takeGlow()">'+(S.glowDay===S.night?'今夜已拿货':'进货 '+fmt(cost)+' · 估值 '+fmt(items[id][1]))+'</button><button onclick="closeBox()">关上后门</button><small id="gTip">已售 '+(S.glowSold||0)+' 件 · 街坊可能追讨，累计卖出两件会引来井工交涉。</small>')
+}
+function takeGlow(){if(S.embargo>=S.night)return;
+ let id=21+(S.night-1)%3,p=plain(id,items[id][1]*.6);if(S.glowDay===S.night||S.cash<p.cost)return;
+ if(!put(p))return $('gTip').textContent='库里放不下了。';
+ Object.assign(p,{dirty:true,owner:0,seller:2});S.stock.push(p);S.cash-=p.cost;S.glowDay=S.night;heat(12);log('后巷收货 '+items[id][0]+' −'+p.cost);closeBox();refresh();stockItem(S.stock.length-1)
+}
+
+function fresh(career=2){
+
+ S={career,night:1,turn:0,cash:[320,350,390][career],heat:12,rep:[0,0,0],phase:'open',logs:[],queue:[],stock:[{id:1,base:74,cost:40,grade:1,dirty:false},{id:5,base:122,cost:77,grade:1,dirty:false}],tools:[false,false,false],favor:0,sold:0,raids:0,passed:false,events:[],debt:0,loanDue:0,reason:''};
+ initCounter();Object.assign(S.stock[1],{price:129,slot:1});S.tools[0]=career===2;S.water.level=career===0?1:0;for(let id of [9,10,...[[20],[9,11],[]][career]]){let m=plain(id);if(put(m))S.stock.push(m)}log('接手下城当铺，柜内留有两件旧货。每三夜交一次租。');startNight()
+}
+function startNight(){
+ initCounter();S.walks=3;S.darkInvite=false;S.called=false;newOrder();
+ S.turn=0;S.favor=0;S.phase='open';S.demand=S.night===1?1:rand(3);
+ S.roll=rand(100);S.fines=rand(3);
+ log('今夜'+F[S.demand]+'加价收货。');nextVisitor()
+}
+function nextVisitor(){
+ if(S.turn>=4){S.customer=null;S.phase='close';return}
+ let first=S.night===1&&S.turn===0;
+ let who=first?2:rand(3),dirty=first||rand(100)<(who===2?61:26),id=first?0:randomGoods(who),value=items[id][1];
+ let ask=first?105:Math.max(16,Math.round(value*((dirty?.46:.63)+rand(16)*.01-S.rep[who]*.0012)));
+ let owner=first?1:(who+1+rand(2))%3;
+ let look=first?0:one([[3,5],[1,4],[0,2]][who]);
+ let quote=first?'老板，昨晚码头捡的。别问哪来的，给够钱，这颗核心就是你的。':dirty?one(shady):one(lines[who]);
+ let pledge=!dirty&&rand(100)<32;if(pledge)quote="这件我还想赎。你替我留到明晚，钱一凑齐我就来，利息照付。";else if(!first&&S.rep[who]<=-25)quote="上回的账，咱们还没算完。这回可别再压我的价了。";else if(!first&&S.rep[who]>=32)quote=dirty?"老熟人了，我也不瞒你。这货有主，愿不愿意收，你说了算。":"给你留了件好东西，自己人，价钱好商量。";S.customer={id,pledge,who,owner,dirty,look,quote,ask,bid:ask,roll:rand(100),quality:first?1:one([.69,.92,1,1,1,1.18,1.26]),known:false};
+}
+function riskBuy(p){return p.dirty?(S.tools[1]?9:14):0}
+function chance(p){return p.bid>=p.ask?100:lim(Math.round(100-185*(1-p.bid/p.ask)+.23*S.rep[p.who]),5,99)}
+function base(p){return Math.round(items[p.id][1]*p.quality)}
+function value(p){return p.known?fmt(base(p)):fmt(items[p.id][1])}
+function buyer(p,i){
+ let bonus=items[p.id][3]===i?.14:0,extra=S.demand===i?.1:0;
+ let factor=[.85,.91,.86][i]+bonus+extra+S.rep[i]*.003;
+ if(p.dirty)factor+=i===2?.34:i===1?.05:-.09;
+ return Math.max(1,Math.round(p.base*factor))
+}
+function blocked(p,i){return S.rep[i]<=-25||(p.dirty&&i!==2&&i!==p.owner&&S.rep[i]<15)}
+function offer(p,i){
+ let returned=p.dirty&&p.owner===i;
+ if(returned)return {money:Math.round(p.base*.56),heat:-17,fame:15,returning:true};
+ return {money:buyer(p,i),heat:p.dirty?(i===2?23:13):(i===2?4:i===0?-4:-1),fame:p.dirty?6:4}
+}
+const relation=v=>v<=-25?'敌对':v<0?'冷淡':v<15?'中立':v<32?'友善':'盟友';
+function inspection(){
+ let h=S.heat;
+ return h>=100?100:lim(Math.round((h-16)*.92+(S.rep[1]<=-25?12:0)-(S.rep[0]>=32?9:0)),0,92)
+}
+function fines(){return 95+S.night*9+S.fines*16+Math.min(S.raids,5)*15}
+function act(take){
+ let p=S.customer;if(!p||S.phase!=='open')return;
+ if(p.buy||p.story)return;if(take&&(S.cash<p.bid||!put({id:p.id}))){openStock();return}
+ let ok=take&&p.roll<chance(p),msg;
+ if(ok){
+ S.contacts[p.look]++;S.cash-=p.bid;heat(riskBuy(p));rep(p.who,3);
+ let acquired={id:p.id,cost:p.bid,base:base(p),dirty:p.dirty,owner:p.owner,grade:p.quality,seller:p.who,pledge:p.pledge?S.night+1:0,core:S.night===1&&S.turn===0};put(acquired);S.stock.push(acquired);
+ msg='收下'+items[p.id][0]+'，支出 '+fmt(p.bid)+'，实际估值 '+fmt(base(p))+(p.dirty?'，风声 +'+riskBuy(p):'');beep(480);setTimeout(()=>beep(750),90)
+ }else if(take){rep(p.who,-3);msg=names[p.look]+'嫌价低，转身走了。'+F[p.who]+' −3';beep(175)}
+ else{msg='婉拒'+names[p.look]+'的'+items[p.id][0]+'。';if(p.dirty){heat(-3);msg+='风声 −3'}beep(300)}
+ log(msg);S.turn++;advanceWork(1);nextVisitor();checkChapter();attract();refresh();toast(msg);if(innerWidth<=950)scrollTo({top:0,behavior:'smooth'})
+}
+function inspect(){
+ let p=S.customer;if(!p||p.known)return;let cost=S.tools[0]?0:9;if(S.cash<cost)return toast('零钱不足');
+ S.cash-=cost;p.known=true;log('验货 '+items[p.id][0]+'，估值 '+fmt(base(p))+'，鉴定费 '+fmt(cost));beep(620);refresh()
+}
+function openBox(title,html,locked=false){
+ modal.dataset.lock=locked?'1':'';modal.innerHTML='<div class="cap between"><h2>'+title+'</h2>'+(locked?'':'<button class="square" aria-label="关闭" onclick="closeBox()">'+icon('x')+'</button>')+'</div><div class="content">'+html+'</div>';repaint(modal);
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+function closeBox(){modal.close()}
+modal.oncancel=e=>{if(modal.dataset.lock==='1')e.preventDefault()};
+modal.onclick=e=>{if(e.target===modal&&modal.dataset.lock!=='1'){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeBox()}}
+function openStock(){
+ if(!S.stock.length)return toast('货架空了，先收点货。');
+ openBox('库存管理',S.stock.map((p,i)=>'<div class="listing between"><div class="flex">'+art(p.id)+'<div>'+items[p.id][0]+(p.dirty?' <span class="bad">灰货</span>':'')+'<small>成本 '+fmt(p.cost)+' · 估值 '+fmt(p.base)+'</small></div></div><button onclick="stockItem('+i+')">管理</button></div>').join(''))
+}
+
+function displayed(){return S.stock.filter(p=>p.price)}
+
+function traffic(p,price=p.price){
+ let ratio=price/p.base;
+ return lim(Math.round(95-Math.max(0,ratio-.9)*97+(items[p.id][3]===S.demand?9:0)+(p.dirty?-11:0)+Math.max(0,S.rep[items[p.id][3]])*.18),8,98)
+}
+function windowHTML(){
+ let a=displayed().sort((p,q)=>p.slot-q.slot),ready=S.walks>0&&a.length&&!S.customer?.buy&&!S.customer?.story;
+ return '<div class="showHead"><div><h2>'+icon('sell')+'展示架</h2><small>摆货标价 · 吸引买家</small></div><button class="flat" onclick="displayHelp()">规则</button></div><div class="stands">'+[0,1,2].map(i=>{
+ let p=a.find(x=>x.slot===i+1);return p?'<button class="stand" onclick="listPrice('+S.stock.indexOf(p)+')">'+art(p.id)+'<div>'+items[p.id][0]+'<br><b class="gold">'+fmt(p.price)+'</b> <small class="'+(p.dirty?'bad':'good')+'">'+(p.dirty?'灰货':'在售')+'</small></div></button>':'<button class="stand free" onclick="pickGoods()">'+icon('plus')+'摆上当物</button>'}).join('')+'</div><button class="primary wait" onclick="passers()" '+(ready?'':'disabled')+'>等客进店 <small>'+S.walks+'/3</small></button>'
+}
+function displayHelp(){openBox('橱窗与客流','<p>只有展示架上的货才会引来买家。点空位挑选当物，再设定标价。点在售商品可以改价或撤下。仓库里会保留对应格位。</p><p>送走一位卖家会有一拨路人经过，另有 3 次主动等客机会。等客也会推进 1 格加工时间。展示多件货能提高吸引力，开价太高会吓走客人。</p><p>顾客挑中喜欢的货后，可能照价付钱，也可能还价。卖方可以拒绝。灰货每次招揽会额外增加风声，失主也可能认出来。寄当品不能摆卖。</p><button onclick="closeBox()">知道了</button>')}
+function pickGoods(){
+ let choices=S.stock.map((p,i)=>p.price||p.pledge||p.hidden?'':'<div class="between listing"><div class="flex">'+art(p.id)+'<div>'+items[p.id][0]+'<small>估值 '+fmt(p.base)+(p.dirty?' · 灰货':'')+'</small></div></div><button onclick="listPrice('+i+')">标价上架</button></div>').join('');
+ openBox('选一件放进橱窗',choices||'<p>仓库里暂无可上架的货。寄当品要留给原主。</p>')
+}
+function locked(p){return S.customer?.buy&&p.slot===S.customer.slot&&p.slot!=null}
+function listPrice(i){
+ let p=S.stock[i];if(!p||p.pledge||p.hidden)return;
+ if(locked(p))return openBox('顾客正在看货','<p>先答复柜台前的买家，再调整这件当物。</p>');
+ if(!p.price&&displayed().length>=3)return openBox('展示架已满','<p>先撤下一件当物。</p><button onclick="closeBox()">返回</button>');
+ let price=p.price||Math.round(p.base*(p.dirty?1.25:1.09));
+ openBox('橱窗标价','<div class="hero"><div class="art">'+art(p.id)+'</div><div><h3>'+items[p.id][0]+'</h3>成本 '+fmt(p.cost)+' · 估值 '+fmt(p.base)+'<p>'+F[items[p.id][3]]+'偏爱这类货</p></div></div><div class="between"><b>标价</b><strong class="gold total" id="ticket"></strong></div><div class="slider"><button onclick="priceStep(-5,'+i+')">−</button><input type="range" id="tagRange" aria-label="标价" min="'+Math.floor(p.base*.55)+'" max="'+Math.ceil(p.base*1.8)+'" value="'+price+'" oninput="priceRead('+i+')"><button onclick="priceStep(5,'+i+')">+</button></div><div class="between"><span id="appeal"></span><span id="spread"></span></div><p>'+(isShimmer(p)?'每拨客人经过风声 +5。成交会影响街坊与工会。':p.dirty?'每拨客人经过风声 +3。卖出后失主可能追讨。':'吸引力影响路人进店的机会，买家可能出价低于标价。')+'</p><button class="primary" onclick="postGoods('+i+')">'+(p.price?'更新标价':'摆上展示架')+'</button>'+(p.price?'<button onclick="pullGoods('+i+')">撤回仓库</button>':''))
+ priceRead(i)
+}
+function priceStep(n,i){$('tagRange').value=Number($('tagRange').value)+n;priceRead(i)}
+function priceRead(i){let el=$('tagRange'),v=+el.value,p=S.stock[i];el.style.setProperty('--pct',(v-el.min)/(el.max-el.min)*100+'%');$('ticket').textContent=fmt(v);$('appeal').textContent='吸引力 '+traffic(p,v)+'/100';$('spread').textContent='标价差额 '+sign(v-p.cost)}
+function postGoods(i){let p=S.stock[i];if(!p||locked(p)||p.hidden||p.pledge||(!p.price&&displayed().length>=3))return;
+ p.price=+$('tagRange').value;p.slot=p.slot||[1,2,3].find(n=>!displayed().some(q=>q.slot===n));closeBox();refresh();beep(500);toast('已标价，接待完客人或点「等客进店」。')}
+function pullGoods(i){let p=S.stock[i];if(!p||locked(p))return;delete p.price;delete p.slot;closeBox();refresh()}
+function passers(){
+ if(S.walks<=0||!displayed().length||S.customer?.story||S.customer?.buy)return;
+ S.walks--;advanceWork(1);let ok=attract(true);refresh();if(!ok)toast('有人看了眼价签，又走了。试试降价或多摆一件。');else scrollTo({top:0,behavior:'smooth'})
+}
+function attract(force=false){
+ let a=displayed();if(!a.length||S.customer?.buy||S.customer?.story)return false;
+ heat(a.reduce((n,p)=>n+(isShimmer(p)?5:p.dirty?3:0),0));
+ let rows=a.map(p=>({p,rank:traffic(p)*Math.random()})).sort((x,y)=>y.rank-x.rank);
+ let p=rows[0].p,aff=items[p.id][3],first=S.night===1&&!S.seenBuyer;
+ if(!first&&rand(100)>=Math.min(99,traffic(p)+7*(a.length-1)+(force?13:0)))return false;
+ let who=p.dirty?(rand(100)<24?p.owner:2):(rand(100)<61?aff:one([S.demand,rand(3)]));
+ if(isShimmer(p))who=2;if(p.dirty&&S.darkInvite){who=2;S.darkInvite=false}
+ let returning=p.dirty&&who===p.owner;
+ if(S.rep[who]<=-25&&!returning)return false;
+ let faces=[[3,5],[1,4],[0,2]][who],look=one(faces.filter(k=>k!==S.customer?.look)),money=returning?Math.round(p.base*.66):Math.min(p.price,Math.round(buyer(p,who)*(.94+rand(21)*.01)));
+ if(!first&&!returning&&money<p.price*.68)return false;
+ S.seenBuyer=true;S.pending=S.customer;S.customer={buy:true,look,who,id:p.id,slot:p.slot,money,returning};let q=S.customer;q.budget=returning?money:Math.max(money,Math.round(buyer(p,who)*(.99+rand(24)/100)));q.category=aff;q.grade=p.grade>=1&&rand(2)?1:0;q.grey=p.dirty;q.roll=rand(100);S.phase='open';beep(710);return true
+}
+function suits(q,p){return p.price&&!q.returning&&!q.grey&&!p.dirty&&items[p.id][3]===q.category&&p.grade>=q.grade&&p.price<=q.budget*1.35}
+function propose(i){
+ let q=S.customer,p=S.stock[i];if(!q?.buy||!p||!suits(q,p))return;
+ q.slot=p.slot;q.id=p.id;q.money=Math.min(q.budget,p.price,Math.round(buyer(p,q.who)));closeBox();refresh()
+}
+function bargain(){
+ let q=S.customer;if(!q?.buy||q.returning)return;
+ let p=S.stock.find(x=>x.slot===q.slot);
+ openBox('谈价 · '+items[p.id][0],'<div class="notice">客人出价 '+fmt(q.money)+'　预算 '+fmt(q.budget)+'<br>超过预算客人会直接走。只能还一次价。</div><div class="slider"><button onclick="counterStep(-5)">−</button><input type="range" aria-label="还价" id="counter" min="'+Math.max(1,Math.floor(q.money*.8))+'" max="'+Math.ceil(q.budget*1.12)+'" value="'+q.money+'" oninput="counterStep(0)"><button onclick="counterStep(5)">+</button></div><p id="prob"></p><button class="primary" onclick="counterOffer()">就这个价</button>'+displayed().filter(x=>x!==p&&suits(q,x)).map(x=>'<button onclick="propose('+S.stock.indexOf(x)+')">改推 '+items[x.id][0]+' · '+fmt(x.price)+'</button>').join(''))
+ counterStep(0)
+}
+function counterStep(n){
+ let q=S.customer,r=$('counter');r.value=+r.value+n;let v=+r.value,prob=v<=q.money?100:v>q.budget?0:Math.round(94-55*(v-q.money)/(q.budget-q.money));
+ r.style.setProperty('--pct',100*(v-r.min)/(r.max-r.min)+'%');$('prob').textContent=fmt(v)+' · 成交 '+prob+'%'+(v<=q.money*.9?' · 让利，关系额外 +3':'');return prob
+}
+function counterOffer(){
+ let q=S.customer;if(!q?.buy||q.returning)return;
+ let ok=q.roll<counterStep(0),v=+$('counter').value;if(ok&&v<=q.money*.9)rep(q.who,3);q.money=v;closeBox();decideSale(ok);if(!ok)toast('对方摇摇头走了。货还在架上。')
+}
+function buyView(q){
+ let p=S.stock.find(x=>x.slot===q.slot);let title=items[q.id][0],pay=q.money,ret=q.returning;
+ let words=isShimmer(p)?(S.glowSold?'“上次那批有人喝完三天没合眼。”他压低声音，“这次我就带了 '+fmt(pay)+'。”':'“窗边那管紫的，别包了。给夜班车捎过去。” 他数出 '+fmt(pay)+'。'):ret?'等等，这件是我们丢的！看背面，刻着记号。我出一笔酬谢金，你把东西还给我。':pay===p.price?one(['橱窗里那件「'+title+'」给我包上。不砍了，赶时间。','这价钱公道。就是这件，别给我换。']):'「'+title+'」我看了两回了。手头只有 '+fmt(pay)+'，卖的话我现在就带走。';
+ $('dialogue').innerHTML='<div class="flex"><h2 class="gold">'+names[q.look]+'</h2>'+tag(F[q.who],colors[q.who])+tag('进店买家',cyan)+'</div><p>'+words+'</p>';
+ $('trade').innerHTML='<div class="cap between"><h2>'+icon('sell')+'橱窗来客</h2>'+tag(ret?'失主认领':pay===p.price?'照价购买':'顾客还价',ret?coral:cyan)+'</div><div class="deal"><div class="hero"><div class="art"><canvas id="piece" data-art="'+p.id+'"></canvas></div><div><h3>'+title+'</h3><small>'+(ret?'核对原物':q.grey?'只问这件灰货':['民生用品','工业器件','珍稀物件'][q.category]+(q.grade?' · 足成色':' · 不限成色'))+'　预算 '+fmt(q.budget)+'</small><p>成本 '+fmt(p.cost)+' · 估值 '+fmt(p.base)+'</p></div></div><div class="quote"><div><small>橱窗标价</small><strong>'+fmt(p.price)+'</strong></div><div><small>顾客出价</small><strong class="gold">'+fmt(pay)+'</strong></div></div><div class="notice">成交盈亏 <b class="'+(pay>=p.cost?'good':'bad')+'">'+sign(pay-p.cost)+'</b><br>'+(ret?'风声 −17，失主关系 +15。拒绝会增加 8 点风声。':isShimmer(p)?'风声 +23 · 街坊 −9 · 工会 −4 · 商团 +6，可能被追讨。':p.dirty?'风声 +23，失主关系 −9。45% 概率引来索赔。':'与'+F[q.who]+'的关系 +4。')+'</div><div class="actions"><button onclick="decideSale(false)">不卖</button>'+(ret?'':'<button onclick="bargain()">'+(q.grey?'谈价':'谈价 / 换货')+'</button>')+'<button class="primary" onclick="decideSale(true)">'+(ret?'归还领赏':'成交')+' '+fmt(pay)+'</button></div></div>'
+}
+function decideSale(yes){
+ let q=S.customer;if(!q?.buy)return;let i=S.stock.findIndex(x=>x.slot===q.slot),p=S.stock[i];
+ S.customer=S.pending||null;S.pending=null;S.phase=S.customer?'open':'close';
+ if(!yes){if(q.returning){heat(8);rep(q.who,-6)}log('没谈拢，'+items[p.id][0]+'继续展示。');refresh();return}
+ let o=offer(p,q.who);o.money=q.money;
+ S.contacts[q.look]++;S.cash+=o.money;heat(o.heat);rep(q.who,o.fame);
+ if(p.dirty){if(o.returning)rep(p.seller,-5);else{rep(p.owner,-9);if(rand(100)<45)S.queue.push({day:S.night+1+rand(2),owner:p.owner,cost:Math.round(p.base*.49),name:items[p.id][0]})}}
+ if(isShimmer(p)){rep(1,-4);S.glowSold=(S.glowSold||0)+1;if(S.glowSold===2)S.queue.push({day:S.night+1,glow:true})}
+ if(p.core){S.tale.core=o.returning?'归还':'卖出';if(o.returning)S.tale.pump=true}
+ S.stock.splice(i,1);S.sold++;let msg=(o.returning?'归还':'卖出')+items[p.id][0]+' · '+names[q.look]+' 付了 '+fmt(o.money)+' · 盈亏 '+sign(o.money-p.cost);log(msg);refresh();toast(msg);beep(620);setTimeout(()=>beep(910),100)
+}
+const services=[['街坊说情','风声 −20，街坊关系 −7'],['工会周转','借款 ₡ 150，三夜后偿还 ₡ 185'],['商团引客','下一位看灰货的客人来自商团，风声 +4']];
+function factions(){
+ let h='<p>关系从 −50 到 +50。达到 +15 可请托，−25 时对方拒绝收货。每夜只能请托一次。买卖都能改善关系。</p>';
+ for(let i=0;i<3;i++){
+ h+='<div class="listing"><div class="between"><div class="flex">'+art('g'+i)+'<b style="color:'+colors[i]+'">'+F[i]+' '+sign(S.rep[i])+'</b></div><button '+(!canFavor(i)?'disabled':'')+' onclick="favor('+i+')">'+services[i][0]+'</button></div><p>'+['偏爱民生货，白货交易降风声。结盟后查铺率额外降低 9 个百分点。','偏爱工业品。敌对时工会举报，查铺率增加 12 个百分点。','偏爱稀有品，灰货溢价最高，出手后风声也最大。'][i]+'</p><small>'+services[i][1]+'</small></div>'
+ }
+ h+='<div class="notice">今夜急收 · '+F[S.demand]+'，常规报价额外增加估值的 10%。归还失物不受加价影响。'+(S.favor?' 今夜已请托。':'')+'</div>';openBox('派系往来',h)
+}
+function canFavor(i){return !S.favor&&S.rep[i]>=15&&(i===0?S.heat>0:i===1?!S.debt:displayed().some(p=>p.dirty))&&['open','close'].includes(S.phase)}
+function favor(i){
+ if(!canFavor(i))return;
+ let text=services[i][0]+' · ';
+ if(i===0){heat(-20);rep(0,-7);text+='风声 −20'}
+ if(i===1){S.cash+=150;S.debt=185;S.loanDue=S.night+3;text+='第 '+S.loanDue+' 夜还款'}
+ if(i===2){S.darkInvite=true;heat(4);text+='已请商团的客人来看灰货'}
+ S.favor=1;log(text);closeBox();refresh();toast(text)
+}
+const tools=[['放大镜',90,'此后验货免费，出价前可看真实估值。'],['遮光帘',145,'每次收灰货，增加的风声从 14 降到 9。'],['节电炉',120,'每日开销从 38 降到 24。'],['抽屉扩建',105,'货架增至 32 格。']];
+function upgrades(){
+ openBox('整修当铺',tools.map(([name,cost,desc],i)=>'<div class="between listing"><div><b>'+name+'</b><small>'+desc+'</small></div><button '+(S.tools[i]||S.cash<cost?'disabled':'')+' onclick="upgrade('+i+')">'+(S.tools[i]?'已安装':fmt(cost))+'</button></div>').join('')+'<p>改装在本轮经营内永久生效。手头紧时，记得先留足租金。</p>')
+}
+function upgrade(i){if(S.tools[i]||S.cash<tools[i][1])return;S.tools[i]=true;S.cash-=tools[i][1];log('购置'+tools[i][0]+' −'+tools[i][1]);refresh();beep();upgrades()}
+function ledger(){
+ openBox(icon('book')+'当铺账本','<div class="between"><div>手头现金<br><strong class="gold total">'+fmt(S.cash)+'</strong></div><div>当物成本<br><strong class="total">'+fmt(S.stock.reduce((a,b)=>a+b.cost,0))+'</strong></div><div>累计出手<br><strong class="total">'+S.sold+' 件</strong></div></div><div class="notice">第 '+(S.night+left())+' 夜收摊交租 '+fmt(rent())+'，每日开销 '+fmt(expense())+'。'+(S.debt?'第 '+S.loanDue+' 夜还款 '+fmt(S.debt)+'。':'')+'<br>当前查铺率 '+inspection()+'%，已被查 '+S.raids+' 次。</div><h3>最近流水</h3>'+S.logs.map(([day,s])=>'<div class="ledger"><small>第 '+day+' 夜</small>'+s+'</div>').join(''))
+}
+
+function due(){return expense()+(left()===0?rent():0)+(S.debt&&S.night>=S.loanDue?S.debt:0)}
+function endNight(){
+ if(S.phase!=='close')return;
+ let missing=S.cash<due();
+ openBox('准备打烊','<p>打烊后自动扣款。还有等客次数的话，可以先摆货等买家，货架上的东西会保留到明天。</p><div class="notice">现金 '+fmt(S.cash)+'　应缴 '+fmt(due())+'<br>查铺概率 '+inspection()+'%　若被查，罚款 '+fmt(fines())+'，并没收最贵的一件未藏灰货。</div>'+(missing?'<p class="bad">现金不足，直接结算会导致当铺倒闭。</p>':'')+'<button class="'+(missing?'danger':'primary')+'" onclick="settle()">确认打烊</button><button onclick="closeBox()">再等等</button>')
+}
+function settle(){
+ if(S.phase!=='close')return;
+ closeBox();advanceWork(2);let total=due(),list=['铺面开销 −'+expense()];if(!left())list.push('本期租金 −'+rent());
+ if(S.debt&&S.night>=S.loanDue){list.push('归还工会 −'+S.debt);S.debt=0}
+ S.cash-=total;if(S.water.queue){list.push('净水入罐 '+S.water.queue+' 瓶 · 次夜去工坊取货');S.water.tank+=S.water.queue;S.water.queue=0}
+ if(S.roll<inspection()){
+ S.raids++;let fine=fines();S.cash-=fine;list.push('巡查队上门，罚款 −'+fine);let confiscated=S.stock.filter(p=>p.dirty&&!p.hidden).sort((a,b)=>b.base-a.base)[0];
+ if(confiscated){list.push('没收了'+items[confiscated.id][0]);S.stock.splice(S.stock.indexOf(confiscated),1)}heat(-42)
+ }else list.push('巡查队没进门。');
+ heat(-10);S.summary=list;for(let s of list)log(s);
+ S.phase='summary';refresh()
+}
+function continueNight(){
+ if(S.phase!=='summary')return;
+ if(S.cash<0)return finish('账上差了 '+fmt(-S.cash)+'，房东换掉了门锁。');
+ if(S.night===12&&!S.passed){S.passed=true;S.phase='win';log('连续交清四期房租，续下了长约。');refresh();return}
+ tomorrow()
+}
+function tomorrow(){
+ S.night++;S.phase='event';
+ for(let p of S.stock.slice())if(p.pledge&&S.night>=p.pledge){let amount=Math.round(p.base*1.26);S.cash+=amount;S.sold++;S.stock.splice(S.stock.indexOf(p),1);rep(p.seller,7);let text=F[p.seller]+'赎回'+items[p.id][0]+'，收到 '+fmt(amount)+'，关系 +7';log(text);toast(text)}
+ S.events=S.queue.filter(q=>q.day<=S.night);S.queue=S.queue.filter(q=>q.day>S.night);
+ if(S.night%2===0)S.events.push({kind:Math.floor((S.night-2)/2)%6});
+ nextEvent()
+}
+function nextEvent(){if(!S.events.length)startNight();refresh()}
+function finish(reason){S.phase='lost';S.reason=reason;refresh();beep(120,.4)}
+const cases=[
+ ['暴雨断电','街坊想借你的备用电池，赤炉工会也派了人来。楼上那盏走廊灯已经灭了。',['送去给街坊','街坊 +12，工会 −4，花费 15',-15,-4,12,-4,0],['租给工会','现金 +32，街坊 −8，工会 +7',32,4,-8,7,0]],
+ ['半夜的敲门声','商团想借柜台寄存一只铁箱。巡查队今晚还会回来。',['收下寄存费','现金 +65，商团 +9，风声 +22',65,22,0,-5,9],['请他们另找地方','商团 −6，风声 −12',0,-12,0,0,-6]],
+ ['停工通知','工人们在桥头筹钱，房东却托人送来了催租单。',['垫一笔生活费','现金 −50，工会 +15，街坊 +8',-50,-5,8,15,0],['接下临时生意','现金 +48，工会 −11，商团 +6',48,7,0,-11,6]],
+ ['没署名的当票','有人拿着旧票来赎一件已经卖掉的东西。商团说可以替你出面。',['照价赔付','现金 −42，街坊 +14，风声 −15',-42,-15,14,0,0],['欠商团一次人情','街坊 −10，商团 +9，风声 +9',0,9,-10,0,9]],
+ ['街区封路','两边都想在你的铺子贴出自己的告示。',['挂工会的旗','现金 +25，工会 +12，商团 −10',25,-8,0,12,-10],['挂商团的灯','现金 +70，商团 +10，工会 −12',70,15,0,-12,10]],
+ ['最后一班货车','老街坊叫你帮忙留一车药，商团的报价单已经塞到了门缝里。',['留下药品','街坊 +16，风声 −18',0,-18,16,0,-4],['让给商团','现金 +95，商团 +8，街坊 −14',95,20,-14,0,8]]
+];
+function eventData(){
+ let e=S.events[0];if(e.glow)return ['夜班的账','红隼撂下一只空管。“上夜班的小周拿三天工钱换了这玩意儿。你跟紫婆熟，能不能把这周的货退了？”',['停供两夜','街坊 +15 · 工会 +10 · 商团 −12 · 风声 −15',0,-15,15,10,-12],['生意照旧','工会 −14 · 商团 +8 · 风声 +9',0,9,0,-14,8]];if(e.kind!=null)return cases[e.kind];
+ let v=[0,0,0],w=[0,0,0];v[e.owner]=10;w[e.owner]=-14;
+ return ['旧账上门',F[e.owner]+'拿着一张旧单找上门。上头写的正是你转手的「'+e.name+'」。',['赔钱和解','现金 −'+e.cost+'，失主关系 +10，风声 −8',-e.cost,-8,...v],['不肯赔付','失主关系 −14，风声 +18',0,18,...w]]
+}
+function choose(i){if(S.phase!=='event')return;let E=eventData(),a=E[i+2];if(S.cash+a[2]<0)return;if(S.events[0]?.glow&&i===0)S.embargo=S.night+1;S.cash+=a[2];heat(a[3]);for(let j=0;j<3;j++)rep(j,a[j+4]);log(E[0]+' · '+a[0]+'，现金 '+sign(a[2])+'，风声 '+sign(a[3]));S.events.shift();nextEvent()}
+function help(){
+ openBox('经营指南','<p>你在下城接下一间当铺。撑过 12 夜，交清四期租金就能续下长约。之后可以无限经营。</p><h3>01　收货与议价</h3><p>每夜 4 位客人。拖动滑块压价，报价越低越容易谈崩，失败会损失 3 点关系。验货能看到真实估值。一次报价定输赢，客人离开才推进时间。</p><h3>02　摆货等客</h3><p>货架有 24 格，可扩到 32 格。拖拽物品或点选挪动，空位必须连续。点击库存标价，展示架最多三件，每夜可额外等客三次，偏好、急收和关系都会影响价格。开局两件旧货可以换周转金。标有「赎」的寄当品，留到次夜开门自动按实价的 126% 赎回。寄当期间不能上架。</p><h3>03　灰货与人情</h3><p>灰货可以归还失主领赏，或转手赚差价。转卖可能有人追讨。风声越高越容易在打烊时被查，满 100 必查。重复被查会加重罚款。每晚自然降低 10 点。可以卖白货给街坊来降风声。</p><h3>04　后巷与熟客</h3><p>后巷每夜来一件微光。它只引来商团买家，街坊和工会都不喜欢这门生意。库存暗格可以保住一件灰货。和同一个人交易两次，点名片就能请他帮忙。</p><h3>05　保住铺子</h3><p>每晚扣开销，第三夜起每三夜交租一次，每期上涨约 26%。结账后现金为负就会倒闭。关系达到 15 可在派系面板请托。货架上方可整修店铺。</p><small>'+(storageOK?'本浏览器自动保存。离开页面不会流逝游戏时间。':'浏览器禁用了本地存储，本局无法自动保存。')+'</small><button class="primary" onclick="closeBox()">继续经营</button><button class="danger" onclick="restart()">重新开局</button>')
+}
+function restart(){openBox('重新开局','<p>将清除当前这一局的经营进度，重新从第 1 夜开始。</p><button class="danger" onclick="opening()">放弃本局，重新开始</button><button onclick="closeBox()">取消</button>')}
+
+// Compact counter inventory, with a persistent cell for every physical piece.
+const footprints=[[2,2],[2,1],[1,2],[3,2],[1,1],[1,1],[2,2],[2,1],[2,1],[1,1],[1,1],[1,1],[2,1],[2,2],[2,1],[3,2],[1,2],[2,2],[2,2],[3,1]];
+items.push(['铜线圈',32,'拆下的绕线，可做导体。',1],['旧电板',44,'还能用的线路板。',2],['滤砂',30,'细砂里还带着水汽。',0],['应急灯',132,'断电时能亮一整夜。',0],['排水泵',255,'底层街坊的救命家伙。',0],['读带器',164,'能把泡过水的磁带读出来。',2],['中继机',298,'把井下的声音送上桥面。',1],['长效滤罐',158,'一罐能顶三天。',0],['校准仪',226,'给车间里的压力表校零。',1],['雾灯阵',268,'码头起雾也能引船回港。',2],['便携天线',115,'上屋顶找个有信号的地方。',1]);
+const scrap=[[9,10,10],[10,11],[11,11,9],[10,9,9],[10],[9,9],[11,10,11],[9,11],[10,11],[ ],[],[],[9],[9,11],[10],[9,10],[11],[9,10],[9,11],[9]];
+const blueprints=[
+ [12,[9,10],12,1,0],[13,[9,10,11,11],24,2,0],[14,[1,9],14,1,0],[15,[14,9,10],22,2,0],
+ [16,[11,11,9],12,1,1],[17,[7,10,9],15,2,1],[18,[12,11,9],22,2,1],[19,[9,9],9,1,0]
+];
+function productIcon(k){
+ let dark='#27233c',gray='#89849a',rim='#e8dac4',m='#197369',br='#b96037';
+ function plate(x,y,w,h,f,t){box(x-2,y-2,w+4,h+4,ink);box(x,y,w,h,f);box(x,y,w,2,t);box(x,y+2,2,h-2,t)}
+ function gear(x,y,r){disc(x,y,r+2,ink);disc(x,y,r,gray);disc(x,y,r-2,dark);disc(x,y,r-4,cyan);box(x-2,y-3,3,3,cream)}
+ if(k==9){for(let j=0;j<4;j++){disc(16+j*3,23-j*2,11,ink);disc(16+j*3,23-j*2,9,'#de7040');disc(16+j*3,23-j*2,6,ink);box(10+j*3,16-j*2,7,3,gold)}line(26,26,33,33,coral,3)}
+ if(k==10){plate(7,7,26,25,m,cyan);for(let i=0;i<4;i++)box(10+i*6,32,3,4,gold);plate(12,13,12,10,dark,gray);box(26,10,4,4,gold);box(15,26,14,2,cyan);box(17,16,3,3,cyan)}
+ if(k==11){poly(ink,10,4,30,4,26,12,34,22,33,35,6,35,5,22,13,12);poly('#b8804d',13,6,27,6,23,12,31,23,30,32,8,32,7,23,17,12);box(12,11,16,3,coral);box(10,23,4,7,gold);box(14,19,4,4,cream);box(20,24,5,3,cream)}
+ if(k==12||k==18){plate(11,5,18,27,dark,gray);plate(9,12,22,18,br,gold);box(13,14,14,13,cream);plate(7,30,26,4,dark,gray);box(18,14,3,14,coral);if(k===18){plate(3,10,6,16,m,cyan);plate(31,10,6,16,m,cyan)}glow(19,19,16,'255,158,33')}
+ if(k===13||k===17){plate(5,12,29,18,m,cyan);plate(11,6,18,8,br,gold);plate(8,29,25,4,gray,rim);gear(18,21,10);if(k===17){gear(27,11,7);line(26,11,29,8,coral,2)}else{plate(29,16,7,6,gray,rim);box(12,9,5,2,cream)}}
+ if(k===14||k===15){if(k===15)line(22,12,31,2,gray,3);plate(5,11,30,22,dark,gray);plate(9,15,21,10,m,cyan);for(let j=0;j<6;j++)box(11+j*3,19-j%3,2,2+j%3,cream);box(10,28,12,2,gray);disc(28,29,2,coral);if(k===15)box(2,7,17,3,gold)}
+ if(k===16){plate(10,6,20,27,m,rim);box(14,10,12,19,cyan);for(let i=0;i<4;i++)box(11,12+i*4,18,2,dark);plate(14,3,12,4,gray,rim);plate(13,32,14,4,gray,rim)}
+ if(k===19){line(9,30,33,6,ink,5);line(9,30,33,6,rim,2);for(let j=0;j<3;j++)line(8+j*7,17-j*7,22+j*7,31-j*7,gold,3);plate(3,29,14,6,gray,cream)}
+}
+const cols=8,rows=()=>S.tools[3]?4:3,area=id=>footprints[id][0]*footprints[id][1];
+function dims(p){let [w,h]=footprints[p.id];return p.rot?[h,w]:[w,h]}
+function fits(list,p,x,y){
+ let [w,h]=dims(p);return x>=0&&x+w<=cols&&y>=0&&y+h<=rows()&&list.every(q=>{if(q===p||q.x==null)return true;let [a,b]=dims(q);return x+w<=q.x||x>=q.x+a||y+h<=q.y||y>=q.y+b})
+}
+function put(p,list=S.stock){
+ let orig=!!p.rot;for(let r of [orig,!orig]){p.rot=r;for(let y=0;y<rows();y++)for(let x=0;x<cols;x++)if(fits(list,p,x,y)){p.x=x;p.y=y;return true}}p.rot=orig;return false
+}
+function tidy(silent=false){
+ let sorted=S.stock.map((p,i)=>({...p,i,x:null,y:null,rot:false})).sort((a,b)=>area(b.id)-area(a.id));
+ if(!sorted.every(p=>put(p,sorted))){if(!silent)toast('自动整理放不下，试试手动旋转。');return false}
+ sorted.forEach(({x,y,rot,i})=>Object.assign(S.stock[i],{x,y,rot}));save();return true
+}
+function initCounter(){
+ S.walks??=3;S.contacts??=Array(6).fill(0);S.water??={level:0,queue:0,tank:0};S.career??=3;
+ if(S.work)return;
+ S.work=[null,null];S.chapter=0;S.tale={};S.diary=[];S.order=null;S.built=0;S.tools[3]=false;S.stock.forEach(p=>{p.x=null});
+ if(!tidy(true)){S.tools[3]=true;tidy(true)}
+}
+function newOrder(){
+ let id=[12,14,13,16,19,15,12,17,13,18,14,15][S.night-1]??one(blueprints)[0];
+ S.order={id,qty:Math.round(items[id][1]*1.43),done:false}
+}
+function gridHTML(move=-1){
+ let h='<div class="rack" style="--rows:'+rows()+'">';
+ for(let n=0;n<cols*rows();n++)h+='<button class="cell" aria-label="格位 '+(n+1)+'" '+(move<0?'disabled':'onclick="locate('+move+','+n%cols+','+Math.floor(n/cols)+')"')+' style="grid-area:'+ (1+Math.floor(n/cols))+' / '+(1+n%cols)+'"></button>';
+ S.stock.forEach((p,i)=>{let [w,hgt]=dims(p);h+='<button title="'+items[p.id][0]+' · '+fmt(p.base)+'" class="goods '+(p.dirty?'hot':p.pledge?'promised':'')+(p.price?' shown':'')+(i===move?' select':'')+'" style="grid-area:'+(p.y+1)+' / '+(p.x+1)+' / span '+hgt+' / span '+w+'" draggable="true" ondragstart="drag(event,'+i+')" onclick="'+(move<0?'stockItem('+i+')':'moveItem('+i+')')+'">'+art(p.id)+(w>=2?'<span>'+items[p.id][0]+'<br><b>'+fmt(p.base)+'</b></span>':'')+(p.price?'<em>展</em>':p.hidden?'<em>藏</em>':p.dirty||p.pledge?'<em>'+(p.dirty?'灰':'赎')+'</em>':'')+'</button>'});
+ return h+'</div>'
+}
+let dragging=-1;
+function drag(e,i){dragging=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'}
+document.addEventListener('dragover',e=>{if(e.target.closest('.rack')&&dragging>=0)e.preventDefault()});
+document.addEventListener('dragend',()=>dragging=-1);
+document.addEventListener('drop',e=>{let rack=e.target.closest('.rack');if(!rack||dragging<0)return;e.preventDefault();let b=rack.getBoundingClientRect();locate(dragging,Math.floor((e.clientX-b.left)*cols/b.width),Math.floor((e.clientY-b.top)*rows()/b.height));dragging=-1});
+function locate(i,x,y){let p=S.stock[i];if(!p||!fits(S.stock,p,x,y)){if(modal.open)$('moveTip').textContent='这块位置有遮挡，选别的空格。';else toast('这里放不下。');return}Object.assign(p,{x,y});closeBox();refresh()}
+function moveItem(i){
+ let p=S.stock[i];openBox('挪动 · '+items[p.id][0],gridHTML(i)+'<p id="moveTip">点空格放置左上角，或点另一件切换。当前尺寸 '+dims(p).join(' × ')+'。</p><button onclick="rotateItem('+i+')">旋转 90°</button><button onclick="stockItem('+i+')">返回当物</button>')
+}
+function rotateItem(i){let p=S.stock[i];p.rot=!p.rot;if(!fits(S.stock,p,p.x,p.y)&&!put(p)){p.rot=!p.rot;$('moveTip').textContent='没有能旋转放下的位置';return}refresh();moveItem(i)}
+function stockItem(i){
+ let p=S.stock[i];if(!p)return;
+ if(p.price)return listPrice(i);let pick=items[p.id],order=S.order,job=order&&!order.done&&order.id===p.id&&!p.dirty&&!p.pledge&&!p.hidden;
+ openBox('当物管理','<div class="hero"><div class="art">'+art(p.id)+'</div><div><h3>'+pick[0]+' · '+dims(p).join('×')+'</h3>成本 '+fmt(p.cost)+'　估值 '+fmt(p.base)+'<p>'+(isShimmer(p)?'微光禁货 · '+(p.hidden?'藏在暗格里':'上架会引来商团') :p.dirty?'灰货 · 拆解有追讨风险':p.pledge?'寄当 · 次夜自动赎回':'可自由处置')+'</p></div></div>'+
+ (job?'<button class="primary" onclick="deliver('+i+')">交付委托 · '+fmt(order.qty)+'</button>':'')+
+ '<button class="'+(job?'':'primary')+'" '+(p.pledge||p.hidden?'disabled':'')+' onclick="listPrice('+i+')">标价上架</button><button onclick="moveItem('+i+')">挪动 / 旋转</button>'+
+ (p.dirty?'<button onclick="stash('+i+')">'+(p.hidden?'从暗格取出':'放进暗格 · 防没收')+'</button>':'')+(scrap[p.id].length?'<button '+(p.pledge?'disabled':'')+' onclick="salvage('+i+')">拆解成 '+scrap[p.id].map(n=>items[n][0]).join('、')+'</button>':isShimmer(p)?'':'<button onclick="bench()">查看加工配方</button>')+
+ (p.grade<1&&!p.pledge?'<button onclick="repair('+i+')">修复至 '+fmt(items[p.id][1])+' · 消耗铜线圈 ×1</button>':'')+
+ '<div id="itemTip" class="small" style="margin-top:10px">'+(isShimmer(p)?'库存保留一格暗格，藏入后不能上架。暗格不免罚款。':p.dirty?'拆解将彻底破坏原件，失主关系 −12、风声 +15，次夜必来追讨。':p.pledge?'不能拆解未到期的寄当品。':'拆解不可撤销。材料也占格，可上架或用于制造。')+'</div>')
+}
+function plain(id,cost=0){return {id,cost,base:items[id][1],grade:1,dirty:false}}
+function salvage(i){
+ let p=S.stock[i];if(!p||p.price||p.pledge||!scrap[p.id].length)return;
+ let list=S.stock.filter(q=>q!==p),ids=scrap[p.id];
+ for(let [n,id] of ids.entries()){
+ let m=plain(id,Math.floor(p.cost/ids.length)+(n===0?p.cost%ids.length:0));
+ if(!put(m,list)){$('itemTip').textContent='空间不足。先清出几个空格，原件还在。';return}list.push(m)
+ }
+ if(p.dirty){heat(15);rep(p.owner,-12);S.queue.push({day:S.night+1,owner:p.owner,cost:Math.round(p.base*.57),name:items[p.id][0]})}
+ if(p.core)S.tale.core='拆了';S.stock=list;let m='拆解 '+items[p.id][0]+' → '+ids.map(n=>items[n][0]).join('、');log(m);closeBox();refresh();beep(310);toast(m)
+}
+function repair(i){let p=S.stock[i],m=S.stock.find(q=>q.id===9&&!q.price&&!q.dirty&&!q.pledge);if(!m){$('itemTip').textContent='缺少铜线圈。可拆解怀表或从工坊进货。';return}p.base=items[p.id][1];p.cost+=m.cost;p.grade=1;S.stock.splice(S.stock.indexOf(m),1);log('修复 '+items[p.id][0]);closeBox();refresh();beep()}
+function materials(ids){
+ let got=[];for(let id of ids){let m=S.stock.find(p=>!got.includes(p)&&p.id===id&&!p.dirty&&!p.pledge&&!p.price);if(!m)return null;got.push(m)}return got
+}
+let workFilter=0;
+function bench(filter=workFilter){workFilter=filter;
+ let h='<div class="notice">装料后继续接客。每送走一位来当货的客人或主动等客走一格工时，打烊走两格。成品需手动取回，满仓会留在机台。在售、灰货和寄当品不能直接投料。</div>';
+ h+='<div class="supplies">'+['装配台','精工台','材料铺','净水器'].map((name,i)=>'<button class="'+(i===filter?'primary':'')+'" onclick="bench('+i+')">'+name+(S.work[i]&&!S.work[i].wait?' · 取货':'')+'</button>').join('')+'</div><p id="workTip"></p>';
+ for(let j=0;j<2;j++){
+ if(j!==filter)continue;
+ let job=S.work[j];h+='<h3>'+(j?'精工台':'装配台')+' · '+(job?job.wait?'剩 '+job.wait+' 格工时':'完工':'空闲')+'</h3>';
+ if(job){h+='<div class="listing between">'+art(job.id)+'<b>'+items[job.id][0]+'</b><button class="primary" '+(job.wait?'disabled':'')+' onclick="collect('+j+')">'+(job.wait?'加工中':'取回')+'</button></div>';continue}
+ blueprints.map((row,i)=>({row,i,rank:(row[0]===S.order.id&&!S.order.done?8:0)+(materials(row[1])?4:0)})).sort((a,b)=>b.rank-a.rank).forEach(({row:[id,ids,fee,wait,slot],i})=>{if(slot!==j)return;
+ h+='<div class="listing between"><div class="flex">'+art(id)+'<div><b>'+items[id][0]+'</b> <small class="gold">'+fmt(items[id][1])+'</small><small>'+ids.map(n=>items[n][0]).join(' + ')+'</small><small>'+Math.max(1,wait-(S.career===1))+' 格工时 · 电费 '+fmt(fee)+'</small></div></div><button '+(materials(ids)&&S.cash>=fee?'class="primary"':'disabled')+' onclick="build('+i+')">开工</button></div>'})
+ }
+ if(filter===3)h+=waterPanel();if(filter===2)h+='<h3>散件进货</h3><p>从货架拆解旧物也能拿到材料。</p><div class="supplies">'+[9,10,11,1,7].map((id,i)=>'<button onclick="supply('+id+')" '+(S.cash<[55,66,48,94,109][i]?'disabled':'')+'>'+art(id)+items[id][0]+' '+fmt([55,66,48,94,109][i])+'</button>').join('')+'</div>';openBox('后间工坊',h)
+}
+function supply(id){let cost=({9:55,10:66,11:48,1:94,7:109})[id],p=plain(id,cost);if(cost>S.cash)return;if(!put(p))return $('workTip').textContent='格位不足';S.cash-=cost;S.stock.push(p);log('补货 '+items[id][0]+' −'+cost);refresh();bench();beep(400)}
+function build(i){
+ let [id,ids,fee,wait,j]=blueprints[i],m=materials(ids);if(!m||S.work[j]||S.cash<fee)return;
+ S.stock=S.stock.filter(p=>!m.includes(p));S.cash-=fee;S.work[j]={id,wait:Math.max(1,wait-(S.career===1)),cost:m.reduce((a,p)=>a+p.cost,fee)};log('开工 '+items[id][0]+'，电费 −'+fee);refresh();bench();beep(310)
+}
+function advanceWork(n){S.work.forEach(m=>{if(m&&m.wait){m.wait=Math.max(0,m.wait-n);if(!m.wait)log(items[m.id][0]+'完工，等你取回。')}})}
+function collect(j){let m=S.work[j];if(!m||m.wait)return;let p=plain(m.id,m.cost);if(!put(p))return $('workTip').textContent='货架已满。成品仍在机台内。';S.stock.push(p);S.work[j]=null;S.built++;log('取回 '+items[p.id][0]);closeBox();refresh();beep(830);toast(items[p.id][0]+' 已入库')}
+function deliver(i){
+ let o=S.order,p=S.stock[i];if(!p||p.id!==o.id||o.done||p.dirty||p.pledge||p.price)return;
+ S.stock.splice(i,1);S.cash+=o.qty;o.done=true;S.sold++;rep(items[o.id][3],8);let line='委托交付 '+items[o.id][0]+' +'+o.qty;log(line);closeBox();refresh();toast(line);beep(930)
+}
+function orderBook(){
+ let o=S.order,id=o.id,i=S.stock.findIndex(p=>p.id===id&&!p.dirty&&!p.pledge&&!p.price);
+ openBox('今夜委托','<div class="hero"><div class="art">'+art(id)+'</div><div><h3>'+F[items[id][3]]+' · '+items[id][0]+'</h3>'+items[id][2]+'</div></div><p>打烊前交货可得 '+fmt(o.qty)+' 和 8 点关系。委托每夜更换，逾期不罚。</p><p>需要 '+blueprints.find(b=>b[0]===id)[1].map(n=>items[n][0]).join(' + ')+'</p>'+(o.done?'<div class="notice">已交付</div>':i>=0?'<button class="primary" onclick="deliver('+i+')">交货领款</button>':'<button class="primary" onclick="bench('+blueprints.find(b=>b[0]===id)[4]+')">前往工坊</button>'))
+}
+
+const families=[
+ ['修理工具','折尺|铜头锤|棘轮扳手|钻头盒|老虎钳|皮质工具袋|测距轮|微型台钳','赤炉老师傅会先摸握柄，手汗磨出的亮面骗不了人。',1],
+ ['声像器材','留声筒|蓝牙耳塞|回声唱片|口袋相机|夜班录音笔|老式随身听|幻灯镜头|黑白小电视','旧剧院散场时流出来的货，壳上还粘着票根。',2],
+ ['街坊日用','搪瓷杯|铜水壶|薄荷皂|手摇风扇|保温饭盒|长柄雨伞|煤油提灯|弹簧闹钟','下雨天最容易出手，隔壁杂货铺常来问价。',0],
+ ['旧城珍玩','琥珀耳坠|鎏金发夹|双鱼银镯|蓝釉胸针|旧港银币|翡翠戒面|珊瑚项链|白瓷鼻烟壶','裹着一角印花绸布，收藏家宁可多付点也要原包装。',2],
+ ['码头杂货','防水帆布|船坞绞盘|潮汐表|铜壳罗盘|拖船汽笛|航标灯罩|潜水面镜|船长日志','常年沾着咸潮，老水手闭着眼也能认出来。',1],
+ ['诊所用品','棉纱卷|冷敷袋|体温计|旧听诊器|折叠夹板|护理箱|脉搏计|医用冰盒','外壳盖着下街诊所的蓝章，收据背面写满了床号。',0],
+ ['城中旧物','矿灯帽|夜班工牌|门卫袖标|升降梯钥匙|检修签筒|厂庆章|矿车号码牌|打孔钟','出自七号井附近的老厂，废料站只按斤算。',1],
+ ['秘藏档案','废站地图|桥税底单|商会金卡|玻璃底片|暗房手稿|鸦印契约|拍卖图册|老站绝版票','纸边有一道针孔，知道内情的客人一眼就能看见。',2],
+ ['工坊器械','检漏表|磁力夹具|便携烘箱|恒温槽|电动卷线机|稳压器|巡检探灯|振动筛','装配台定制，小摊做不出这套铜扣和绝缘层。',1],
+ ['工坊精品','暖手炉|便携音箱|雨声八音盒|夜航怀灯|恒温药匣|小型净水机|磁带修复机|码头信号钟','手工调校，盒里还附了店主的保修单。',0]
+];
+const shapes=[[2,1],[1,2],[2,2],[2,1],[1,1],[3,1],[1,2],[3,2]];
+const formulas=[[10,9],[9,9,11],[9,10,9],[11,11,10],[9,9,10],[10,10,9],[12,10],[9,11,11],[9,11],[10,9],[1,10],[12,9],[11,10,11],[16,10],[14,11],[19,10]];
+families.forEach(([group,str,desc,buyer],j)=>str.split('|').forEach((name,u)=>{
+ let id=items.length,m=(id*13+j*7)%8;
+ let price=([83,109,70,145,102,88,79,125,132,155][j]+(u*23+j*13)%79-23);
+ if(j>=8){let parts=formulas[id-84],fee=12+u*2;price=parts.reduce((v,x)=>v+items[x][1],fee+38+u*4);blueprints.push([id,parts,fee,1+u%3,j-8])}
+ items.push([name,price,desc,buyer]);footprints.push(j===3?[1,1]:j===7?[2,1]:j>=8?[2,2]:shapes[m]);scrap.push(j>=8?[9]:[[9,9],[10,9],[11,9],[9,10],[9,9,11],[11,11],[10,9],[10,11]][j])
+}));
+function extraArt(id){
+ let f=Math.floor((id-20)/8),n=id%8,x=4+n%3,y=7+n%4;
+ const color=['#ff8864','#94a4ff','#60dab8','#ffce62','#6ce5f1','#ffe9cf','#eaaa59','#ce93ff'][n],iron='#47435f',wood='#985441',sh='#262337';
+ function rect(x,y,w,h,b){box(x-1,y-1,w+2,h+2,ink);box(x,y,w,h,b);box(x,y,w,2,cream)}
+ function dial(x,y,r){disc(x,y,r+1,ink);disc(x,y,r,color);disc(x,y,r-2,sh);line(x,y,x-2+n%5,y-r+3,cream,2)}
+ function tube(x,y,w,h){rect(x,y,w,h,iron);box(x+2,y+3,w-4,h-5,color);box(x+3,y+4,2,h-7,cream)}
+ let u=(id-20)%8;
+ switch(f){
+ case 0:c.save();c.translate(20,20);c.rotate(.63);rect(-3,-10,7,27,wood);rect(-2,3,5,13,color);rect(-x-2,-12,x*2+5,6+u%3,iron);box(-x,-10,x+3,2,color);if(u%2===0)box(-2,-13,5,4,ink);if(u>=4)rect(5,-8,4,20,color);c.restore();break;
+ case 1:if(u===2||u===6){dial(20,20,15);dial(20,20,6);break}rect(x,y,39-2*x,32-y,iron);rect(x+3,y+4,23,13,sh);dial(15,y+10,6);for(let i=0;i<3;i++)box(23,y+7+i*3,6,1,color);box(9,28,10,2,color);break;
+ case 2:if(u===5){line(19,5,19,35,gold,2);poly(color,3,18,10,8,19,4,29,8,36,18);box(16,9,4,9,cream);return}if(u===7||u===3){dial(20,19,13);rect(13,32,14,2,wood);return}dial(27,20,8);rect(7,y+2,19+n%4,21,color);box(10,y+5,3,14,cream);box(7,y+16,19,2,wood);if(u%2)rect(10,y-2,14,4,iron);break;
+ case 3:disc(20,21,14,ink);disc(20,21,12,gold);disc(20,21,9,wood);disc(20,21,7,ink);poly(color,20,2,28,10,20,19,11,10);box(17,7,4,3,cream);if(u%2)dial(20,28,6);break;
+ case 4:rect(6,y,27,22,wood);rect(8,y+4,23,14,iron);dial(20,20,10);if(u>3)box(9,17,22,3,color);break;
+ case 5:rect(13,5,14,9,iron);rect(x,11,40-x*2,21,color);rect(10,15,20,14,sh);box(18,16,4,12,coral);box(14,20,12,4,coral);break;
+ case 6:if(u===3){dial(13,13,8);line(17,18,30,31,gold,4);box(25,30,4,6,gold);return}disc(20,20,14,ink);disc(20,20,12,wood);rect(5,20,30,5,color);rect(16,9,8,11,iron);box(18,14,4,5,cream);break;
+ case 7:rect(9,5,23,30,color);rect(6,8,23,26,wood);box(9,10,17,22,'#edd9ad');for(let i=0;i<4;i++)box(11,13+i*3,9+(i+n)%5,1,iron);disc(22,27,4,coral);box(21,26,2,3,color);break;
+ case 8:rect(4,12,32,21,iron);tube(8,6,9,22);tube(23,6,9,22);dial(20,22,8);box(7,30,26,2,gold);break;
+ case 9:rect(8,8,24,26,wood);rect(5,12,30,17,sh);tube(9,14,12,13);dial(27,20,5);box(10,30,13,2,color)
+ }
+}
+
+const districts=[
+ ['茶楼食集',0,'老茶楼今天关门盘账，老板拿这些顶了半个月工钱。','罐装焙茶|苦橙果酱|粗盐饼干|桂花糖罐|蜜渍梅子|黑麦面包|山楂软糕|可可砖'],
+ ['车站行李',1,'末班车上的遗失物，皮扣里都卡着煤末。','帆布背囊|旧公文包|硬壳行李箱|随身衣箱|绒面提袋|方扣挎包|折叠邮袋|压纹皮箱'],
+ ['乐手行当',2,'酒吧换了班底，台上那套家当都得另找买主。','四弦琴|黄铜口琴|调音叉|木鱼槌|蓝调拨片|老式麦克风|手摇风琴|口袋节拍器'],
+ ['雨季衣物',0,'拆迁队从成衣铺搬来的，内衬上还能闻到樟木味。','绒线手套|藏青围巾|皮护腕|雨披|高筒胶靴|格纹披肩|护耳帽|灯芯绒外衣'],
+ ['钟表零件',1,'师傅留在垫布上的零件，一不小心就滚进柜台下面。','发条盒|黄铜齿轮|擒纵叉|陶瓷轴承|水晶表镜|计时盘|空心飞轮|微型马达'],
+ ['霓虹电玩',2,'游艺厅的招牌拆了一半，老玩家还在门口打听。','街机摇杆|红色卡带|双人手柄|掌上游戏机|竞速方向盘|镭射光碟|纪念代币|计分板'],
+ ['温室园艺',0,'下城见不到太阳，能把花养活的人可不多。','夜光菇盆栽|矮枝番茄|玻璃苔球|紫苏苗盘|薄荷水培瓶|铁线蕨|霜叶兰|沙地仙人掌'],
+ ['远航舱件',1,'旧艇厂拍卖的拆船件，只有港口师傅知道怎么配。','黄铜舷窗|冷凝水管|浮力球|液压阀|救生浮圈|气密接头|甲板滑轮|舱底压力表'],
+ ['戏院收藏',2,'那座老戏院早成仓库了，散场铃的声音倒还有人记得。','白面戏偶|红丝面具|金边节目单|舞台头冠|绣花团扇|独眼望远镜|绒布幕帘|铜质场铃'],
+ ['印刷文具',0,'老印铺后门清出来的，底下那层油墨已经干透了。','钢笔盒|铜字模|珐琅镇纸|墨水瓶|老式打字机|橡皮章|票据夹|镂花书签'],
+ ['行商奇货',2,'跨河来的行商只肯用货换货。','沙漏吊坠|雕花象棋|折光棱镜|密纹手炉'],
+ ['精工定制',1,'委托人特意留了位置，想嵌上一块自己的铭牌。','蒸汽闹铃|便携广播箱|巡夜头灯|水位警报器|桥灯控制盒|矿井通风扇|机械节拍钟|旅行电炉'],
+ ['精品定制',0,'用工坊余料拼成的小物件，出门前还得再擦一遍。','玻璃暖房|手摇放映机|急诊冷藏箱|迷你点唱机|河岸引航器|留声相框|桌面气象站|彩灯走马盘']
+];
+const extraPlans=[[9,10,9],[19,10],[12,11],[9,11,10],[12,9,9],[9,11,11],[9,9,10,11],[9,9],[11,11,10],[14,9],[16,11],[1,10,9],[19,11],[1,9,9],[10,11,10],[12,10,9]];
+let classById=[];
+districts.forEach(([cat,f,desc,goods],section)=>goods.split('|').forEach((name,n)=>{
+ let id=items.length;
+ let price=[62,90,121,80,89,138,72,95,129,84,160,140,160][section]+(id*29)%65-20;
+ if(id>=184){let needed=extraPlans[id-184],fee=10+2*n;blueprints.push([id,needed,fee,1+n%3,section-11]);price=needed.reduce((sum,a)=>sum+items[a][1],fee+33+n*4)}
+ items.push([name,price,desc,f]);classById[id]=section;
+ footprints.push(section===4?[1,1]:section===1?[2+n%2,2]:section===6?[1+n%2,2]:section>=11?[2,2]:shapes[(id*5+section)%8]);
+ scrap.push(id>=184?[11]:[[11],[9,11],[10,9],[11,11],[9,9],[10,10],[11,11],[9,9,11],[9,10],[10,11],[10,9,9]][section]);
+}));
+function districtIcon(id){
+ let f=classById[id],i=(id-100-(id>=184?4:0))%8;
+ let col=['#ea6771','#efaa4f','#8da0f8','#a57fea','#479f87','#e479bc','#98bf63','#47d3e6'][i],metal='#66546a',deep='#2b2940';
+ function b(x,y,w,h,clr){box(x-1,y-1,w+2,h+2,ink);box(x,y,w,h,clr);box(x,y,w,2,cream);box(x,y+2,2,h-3,'#ffffff44')}
+ function wheel(x,y,r){disc(x,y,r+1,ink);disc(x,y,r,col);disc(x,y,r-3,deep);box(x-1,y-1,3,3,cream)}
+ if(f===0||f===9){let w=8+i%3;b(20-w,9,w*2,24,col);b(19-w,6,w*2+2,4,metal);b(21-w,16,w*2-2,10,cream);box(14,20,12,3,col);if(f===9)line(21,26,34,3,gold,3)}
+ if(f===1){b(13,5,14,10,metal);b(4,11,32,21,col);box(5,17,30,4,deep);for(let x of [9,27]){b(x,11,3,21,metal);box(x,19,3,4,gold)}b(17,17,6,5,gold)}
+ if(f===2){if(i%2===0){disc(14,25,11,ink);disc(14,25,9,col);disc(20,19,6,col);line(17,20,31,4,metal,5);line(14,25,32,4,cream);disc(14,25,4,deep);b(8,29,9,2,metal)}else{line(10,31,25,12,ink,6);line(10,31,25,12,metal,4);wheel(26,12,8);line(22,9,28,15,cream,2)}}
+ if(f===3){poly(ink,1,18,8,7,30,7,39,19,31,24,30,35,9,35,8,24);poly(col,4,17,10,9,29,9,36,18,31,21,27,17,28,32,11,32,12,17,9,21);box(13,9,13,3,cream);box(18,13,3,18,metal);box(11,26,16,3,deep)}
+ if(f===4||f===7){for(let j=0;j<8;j++){let a=j*Math.PI/4+i*.15;b(17+Math.cos(a)*13,17+Math.sin(a)*13,6,6,metal)}wheel(20,20,13);wheel(20,20,7);if(f===7)line(20,20,26,14,cream,2)}
+ if(f===5){b(4,15,32,15,col);b(8,19,9,3,deep);box(11,17,3,10,deep);disc(29,20,3,gold);disc(24,24,2,coral);if(!i){line(13,15,13,6,metal,3);disc(14,6,5,coral)}}
+ if(f===6){b(11,23,18,12,'#ae533d');b(9,21,22,4,'#f89d57');for(let j=0;j<4;j++){let x=7+j*7,y=7+((j+i)*3)%11;line(19,20,x,y,'#5bab70',2);disc(x,y,4,'#237a58');disc(x-1,y-2,3,col);box(x,y-2,2,2,cream)}}
+ if(f===8||f===10){poly(ink,4,3,20,9,36,3,33,28,20,37,7,27);poly(col,7,7,20,12,33,7,30,26,20,34,10,26);line(10,16,17,20,deep,3);line(22,20,29,16,deep,3);box(17,26,7,2,cream);if(f===10)wheel(20,8,6)}
+ if(f>=11){b(6,11,28,22,metal);b(10,5,20,8,col);wheel(16,22,9);b(25,16,5,11,col);if(f===12)line(20,9,32,1,gold,2)}
+ for(let t=0;t<3;t++)if((i+1)>>t&1)box(12+5*t,30,3,2,cream)
+}
+
+items.splice(20,4,['瓶装净水',64,'雨棚下接的水，滤过一夜才敢装瓶。',0],['微光散装',165,'薄薄一管，紫光透过袖口。',2],['微光夜班装',215,'盒盖上压着七号井的工号。',2],['微光黑标',285,'一封黑蜡，没有署名。',2]);
+for(let id=20;id<=23;id++){scrap[id]=[];footprints[id]=[1,1]}
+function family(i){return i===20?'水站出品':i>=21&&i<=23?'微光禁货': i>=100?districts[classById[i]][0]:i<9?'柜台旧货':i<12?'散件':i<20?'基础制品':families[Math.floor((i-20)/8)][0]}
+function catalog(){
+ openBox('当物图鉴 · '+items.length+' 种','<input id="find" placeholder="输入物名或分类" aria-label="查找物品" oninput="filterItems()"><div id="indexList"></div>');filterItems()
+}
+function filterItems(){
+ let q=$('find').value.trim();$('indexList').innerHTML=items.map(([name,price,d,f],i)=>!(name+family(i)).includes(q)?'':'<div class="listing flex">'+art(i)+'<div><b>'+name+'</b>　<span class="gold">'+fmt(price)+'</span><small>'+family(i)+' · '+footprints[i].join('×')+' · '+F[f]+'偏好</small><small>'+(i===20?'工坊 · 净水器':i>=21&&i<=23?'后巷 · 每夜轮换':i>=12&&i<20||i>=84&&i<100||i>=184?'制造：'+blueprints.find(b=>b[0]===i)[1].map(n=>items[n][0]).join(' + '):scrap[i].length?'拆出：'+scrap[i].map(n=>items[n][0]).join('、'):'基础材料')+'</small></div></div>').join('')||'<p>没有匹配的当物。</p>';repaint($('indexList'))
+}
+function randomGoods(who){
+ if(S.night===2&&S.turn===0)return 1;
+ if(S.night===4&&S.turn===0)return 7;
+ let pool=items.map((a,i)=>i).filter(i=>i<9||(i>=24&&i<84)||(i>=100&&i<184));
+ let fav=pool.filter(i=>items[i][3]===who);
+ return rand(100)<17?rand(9):one(rand(100)<65?fav:pool)
+}
+
+const chapters=[[1,1,1,'红蜡封口'],[3,1,5,'井下三声'],[5,2,3,'泡水的名册'],[7,1,4,'谁先合闸'],[9,2,2,'来收旧账的人'],[12,2,0,'天亮以前']];
+function checkChapter(){let ch=chapters[S.chapter];if(ch&&S.night===ch[0]&&S.turn===ch[1])S.customer={story:true,look:ch[2]}}
+function taleData(){
+ const f=S.tale, held=S.stock.some(p=>p.core),has=id=>id==="core"?held:S.stock.some(p=>p.id===id&&!p.dirty&&!p.pledge&&!p.price);
+ const c=(title,note,reply,flags={},cash=0,heat=0,rep=[0,0,0],item=null)=>({title,note,reply,flags,cash,heat,rep,item,enabled:S.cash+cash>=0&&(item==null||has(item))});
+ switch(S.chapter){
+ case 0:return ['红隼把一块红蜡按在柜台上。','阿澈来过吧？我弟阿平昨晚下了七号井，泵停了，人还在底下。那芯子上的蜡，是我亲手封的。'+(held?'能还我吗？':f.pump?'仓里收到你交还的芯子了，能带我去认人吗？':'他把东西带哪儿了？'),[
+ held?c('把核心交给她','收回 ₡100 · 工会 +15 · 风声 −15','她拿围巾把核心裹了三层。“这钱我先垫，算我欠你一回。”',{pump:true,core:'归还'},100,-15,[0,15,-4],'core'):c('把阿澈的去向告诉她','工会 +8 · 商团 −6','“东码头？行，我抄近路。”她从柜上抄走那块蜡。',{trail:true},0,-4,[0,8,-6]),
+ c('借她一盏灯','交出应急灯 · 街坊 +12','“亮得很。等他出来，让他亲自给你送回来。”',{light:true},0,-5,[12,6,0],12),
+ c('替阿澈保密','商团 +10 · 工会 −8','她低下头，把湿透的寻人纸贴在你门上。“他才十七。”',{silent:true},0,4,[0,-8,10])]];
+ case 1:return ['小靛拧了拧袖口，一地黑水。',(f.pump?'泵转起来了，可下头还有一道铁门。':f.light?'借你的灯照见了脚印，往旧铁门那边去的。':f.core==='拆了'?'七号井那颗芯拆了，得换一整台泵。':f.trail?'红隼追到码头，捡回半卷湿磁带。':'泵房进不去，守门的说名单上没这批人。')+' 我趴在井盖上，听见有人敲了三下。你有能接上井底的家伙吗？',[
+ c('送一台排水泵下井','交出排水泵 · 补贴 ₡215','一小时后她跑回来，满脸泥点子。“水退了一尺，底下有六个人！”',{pump:true,signal:true},215,-8,[14,6,0],13),
+ c('出钱请人拉条线','支出 ₡65 · 街坊 +8','小靛回拨给你，电话里断断续续传来一个男孩的声音。“姐……别开东闸。”',{signal:true},-65,0,[8,0,0]),
+ c('叫商团的船去接人','现金 +35 · 商团 +8 · 风声 +10','“他们肯去，但要每人签张欠条。”小靛攥着那沓纸，没再吭声。',{bond:true},35,10,[-6,0,8])]];
+ case 2:return ['老秦在门口把泥靴脱了。','我是七号井的记工员。'+(f.signal?'孩子们说得对，东闸一开，水全灌进宿舍。':'昨晚当班的六个人，我一个个都记得。')+' 厂里要我重抄名册，划掉他们。原来那卷带子，你这儿能放吗？',[
+ c('接上读带器，留下录音','交出读带器 · 酬金 ₡180','带子沙沙响了半天，接着传来领班的声音。“加班别打卡，出事就说没排班。”',{proof:true},180,5,[8,10,-6],14),
+ c('让老秦签下亲笔口供','工会信任至少 15 · 风声 +9','他擦干了手，在六个名字旁各按了一个指印。',{proof:true},0,9,[4,9,0],S.rep[1]>=15?null:-1),
+ c('让商团保管原带','现金 +116 · 商团 +10','老板派来的伙计连匣子也拿走了。老秦把没穿好的靴子一提，光脚走进雨里。',{soldTape:true},116,4,[-8,-7,10])]];
+ case 3:return ['阿照卸下面罩，嗓子都哑了。',(f.pump?'井底的水退了，阿平他们都上了高台。':'现在水到腰了。')+' 西闸手轮卡死，只剩老电路能带动。工头催我开东闸，宿舍里还住着人啊。',[
+ c('用校准仪重启西闸','交出校准仪 · 工会付 ₡246','指针抖了两下，稳稳停在绿线上。阿照头一回笑了。“行了，你听，水往河里走了。”',{west:true},246,-9,[15,12,-4],17),
+ c('找人连夜排空宿舍','支出 ₡78 · 街坊 +10','大家敲锅叫醒了整条巷子。天快亮时，水没过了最后一张空床。',{evac:true},-78,0,[10,0,-3]),
+ c('把开关交给厂里','现金 +105 · 街坊 −18','东闸响的时候，街坊还在搬家。第二天，你门口堆满了泡烂的被子。',{east:true},105,15,[-18,-7,8])]];
+ case 4:return ['鹭老板把伞倚在了门外。',(f.bond?'那六张欠条，还在我这儿。':f.soldTape?'送来的带子，我听过了。':'都说你这铺子好说话。')+' 你替我签个字，认下这笔工钱是当铺借的。房租的事，我替你想法子。',[
+ c('拿录音或口供跟他谈','需要留下凭据 · 收回 ₡95','他盯了你半晌，把印泥盖好。“这回算我走眼。”那几张借据当场被撕了。',{freed:true,bond:false},95,-14,[10,10,-13],f.proof?null:-1),
+ c('用柜上的钱把账结清','支付 ₡105 · 免去欠条','你数完最后一张票子，鹭老板用指甲把借据一张张划破了。',{freed:true,bond:false},-105,-8,[14,5,4]),
+ c('签字，拿走预付款','现金 +230 · 商团 +16 · 风声 +20','“以后这块招牌归你，后头的库归我。”他从口袋里掏出一把你家后门的钥匙。',{bound:true},230,20,[-9,-5,16])]];
+ default:return ['阿澈没带货。他把一张皱巴巴的当票摊开了。',(f.west?'西闸通了，六个人都出来了。':f.evac?'人都活着，巷子没了。':'七号井封了，红隼一家还挤在棚里。')+' 那颗芯是我摘的。有人给了钱，说只停十分钟。今晚，能让我上一次电台吗？',[
+ c('借中继机把供词播出去','交出中继机 · 众筹 ₡325 · 风声 +12','第一句话他重说了三遍。街上窗户一扇扇亮起来，最后是红隼接通了热线。',{broadcast:true},325,12,[16,12,-25],15),
+ c('带他去见红隼','工会 +8 · 街坊 +5','红隼坐了很久，往旁边让了半张凳子。“坐下，从头讲。漏一个字，你再讲一遍。”',{meet:true},0,-6,[5,8,-5]),
+ c('给他一张离港船票','船费 ₡35 · 商团 +9','船笛响过两声。天亮时，柜台缝里还卡着他留下的那张当票。',{fled:true},-35,-12,[-6,-10,9])]]
+ }
+}
+function storyPick(i){
+ if(!S.customer?.story||S.customer.reply)return;let a=taleData()[2][i];if(!a||!a.enabled)return;
+ if(a.item!=null){let k=S.stock.findIndex(p=>a.item==='core'?p.core:p.id===a.item&&!p.dirty&&!p.pledge&&!p.price);if(k<0)return;S.stock.splice(k,1)}
+ let ch=chapters[S.chapter];Object.assign(S.tale,a.flags);S.cash+=a.cash;heat(a.heat);a.rep.forEach((x,i)=>rep(i,x));
+ S.diary.push({name:ch[2],title:ch[3],action:a.title,reply:a.reply,day:S.night});log(ch[3]+' · '+a.title+' '+sign(a.cash));S.customer.reply=a.reply;S.chapter++;refresh();beep(430)
+}
+function storyView(p){
+ let ch=chapters[S.chapter-(p.reply?1:0)],data=p.reply?null:taleData();
+ $('dialogue').innerHTML='<div class="flex"><h2 class="gold">'+names[p.look]+'</h2>'+tag('七号井 · '+ch[3],gold)+'</div><p>'+(p.reply||data[1])+'</p>';
+ $('trade').innerHTML='<div class="cap between"><h2>'+icon('book')+'七号井来信</h2><small>第 '+(S.chapter+(p.reply?0:1))+' / 6 幕</small></div><div class="deal story">'+(p.reply?'<h2 class="gold">'+ch[3]+'</h2><p>'+S.diary.at(-1).action+'</p><p class="muted">'+nextHint()+'</p><button class="primary" onclick="nextVisitor();attract();refresh()">回到柜台 '+icon('next')+'</button>':'<h3>'+data[0]+'</h3>'+data[2].map((a,i)=>'<button '+(a.enabled?'':'disabled')+' onclick="storyPick('+i+')">'+a.title+'<small>'+a.note+'</small></button>').join('')+'<small>来访不消耗工时。可以先从工坊取回成品。</small>')+'</div>'
+}
+function nextHint(){return ['红蜡封着七号井的编号。阿澈走后，留意来问核心的人。','第 3 夜小靛来报信。提前装一台排水泵，或留些应急钱。','老秦想听一卷旧磁带。第 5 夜前准备读带器，或者把工会关系升到 15。','第 7 夜要开闸。阿照需要校准仪，留一副焊工风镜。','第 9 夜商团来收账。手里没有凭据就准备一笔钱。','第 12 夜阿澈回来。提前造一台中继机，让整条街听见他的声音。','等到第 12 夜交清房租，再看看这条街的去处。'][S.chapter]}
+function epilogue(){
+ let f=S.tale;
+ if(!S.diary.length)return '房东把钥匙留在柜台，长约签下来了。';
+ let title=f.bound?'后门的第二把钥匙':f.broadcast&&f.proof?'全城都听见了':f.west&&f.freed?'西闸的清晨':f.fled?'没有回程的船':'六个人的名字';
+ return '<b class="gold">'+title+'</b><br>'+(f.broadcast?(f.proof?'供词和凭据上了早报，工厂认下了这笔工钱。':'阿澈的声音传遍下城，厂里却咬定没有凭据。'):f.meet?'红隼把那夜的经过誊了六份，挨家送去。':'阿澈离开以后，井口的寻人纸渐渐褪了色。')+(f.bound?'你保住了柜台，商团却每晚都从后门进货。':f.west?'老街的窗户还亮着，水没淹到这里。':f.evac?'搬空的宿舍门口，挂起了新晾的被单。':'街坊们仍在为新住处奔波。')+(f.bond?'六户人家还得每月还商团的钱。':'')
+}
+function journal(){openBox('七号井来信 · '+S.chapter+'/6','<div class="notice">'+(S.passed?epilogue():nextHint())+'</div>'+S.diary.map(e=>'<div class="ledger"><small>第 '+e.day+' 夜 · '+names[e.name]+'</small><b>'+e.title+'　'+e.action+'</b><p>'+e.reply+'</p></div>').join('')+'<button onclick="bench()">去工坊备货</button>')}
+
+let home=true;
+function titleStreet(){
+ let cv=$('night'),w=cv.width=640,h=cv.height=360;c=cv.getContext('2d');let R=rnd(449),n=a=>Math.floor(R()*a),brick='#482433',slate='#242137',night='#110e1e';
+ let sky=c.createLinearGradient(0,0,0,300);sky.addColorStop(0,'#181633');sky.addColorStop(.55,'#884581');sky.addColorStop(1,'#394069');box(0,0,w,h,sky);disc(369,61,28,'#db97ae');disc(372,58,25,'#efa99c');glow(370,60,63,'246,135,159',.25);
+ for(let layer=0;layer<3;layer++){
+ for(let x=0;x<w;){let tw=17+n(38),y=n(76)+layer*57+(x>304&&x<411?65:0),tone=['#372549','#2c2349','#16172f'][layer];box(x,y,tw,310-y,tone);box(x+2,y-9,tw*.58,12,tone);box(x+tw*.6,y-26,1,29,tone);box(x+tw*.6,y-26,1,2,coral);for(let u=x+4;u<x+tw-5;u+=6)for(let v=y+4;v<290;v+=9)if(n(4))box(u,v,3,4,oneSeed(['#ffae7977','#c8568766','#68c6cb55','#f8797577',tone]));x+=tw+2}
+ }
+ function oneSeed(a){return a[n(a.length)]}
+ for(let x of [164,230,307,336,599]){
+ let y=n(68)+110,col=x===336?cyan:'#ef5489';box(x,y,14,67,ink);box(x+1,y+1,12,65,col);box(x+2,y+2,10,63,slate);for(let j=0;j<7;j++){box(x+4,y+j*8+4,6,2,col);box(x+6,y+j*8+7,2,4,col)}glow(x+6,y+30,26,'255,64,146',.36)}
+ for(let z=0;z<3;z++)wire(0,10+z*6,529,9+z*4,105-z*14,night,2);
+ for(let x of [277,377,612]){box(x,24,5,270,night);for(let y of [43,62,109])box(x-13,y,31,3,night)}
+ // Tenement above the shop
+ box(412,0,175,287,night);box(419,0,160,276,brick);
+ for(let y=0;y<133;y+=7)for(let x=420+(y%2)*9;x<575;x+=19)box(x,y,17,6,oneSeed(['#542939','#332135','#60303c']));
+ for(let x of [431,484,535]){
+ box(x-4,16,43,57,night);box(x,20,35,48,'#362538');for(let i=0;i<4;i++)for(let j=0;j<3;j++)box(x+2+i*8,23+j*14,6,11,oneSeed(['#fc8c54','#fff095','#79414a','#e45b4f']));box(x-7,65,48,5,'#281a2a');glow(x+16,40,33,'252,106,53',.19)}
+ for(let i=0;i<12;i++)box(415+i*15,49,2,30,night);box(408,48,181,4,night);box(404,76,189,6,night);
+ for(let x of [424,573]){box(x,0,4,211,'#221a2c');box(x,1,1,182,'#90505a')}
+ box(398,84,200,196,night);box(404,91,187,176,'#592d3c');box(411,102,172,52,'#170f20');
+ // projecting red neon sign
+ box(364,92,51,5,ink);box(365,166,49,5,ink);box(352,86,43,102,night);box(355,89,37,95,'#ea4856');box(357,91,33,91,'#48172f');glow(373,139,56,'255,50,79',.47);letters('当',374,133,31,'#ffda96');letters('铺',374,167,31,'#ffbc8e');box(361,97,24,2,cream);box(361,174,24,2,cream);
+ // marquee
+ box(415,104,165,42,'#935344');box(417,106,161,38,'#2a1627');for(let x=422;x<575;x+=9){box(x,109,2,2,gold);box(x,139,2,2,gold)}
+ c.font="bold 21px monospace";c.fillStyle='#ffd087';c.textAlign='center';c.fillText('P A W N',496,133);
+ box(409,150,178,119,'#150f20');box(416,164,107,82,'#ffb259');box(419,166,101,77,'#633449');
+ c.drawImage(back,0,13,400,142,419,166,101,77);
+ c.save();c.translate(469,185);c.scale(.34,.34);c.translate(-201,0);visitor(0,522);c.restore();
+ for(let x=416;x<=520;x+=26)box(x,164,3,84,night);
+ for(let y of [177,230,245])box(414,y,109,3,night);glow(472,211,76,'255,153,61',.31);
+ box(530,161,47,104,brick);box(535,165,37,73,'#301e32');for(let y=168;y<231;y+=13){box(538,y,29,10,'#62334a');box(539,y+1,15,2,'#b95550')}
+ box(541,201,24,12,'#105364');letters("OPEN",553,210,9,cyan);glow(551,208,24,'22,237,233',.4);box(535,231,4,5,gold);box(536,242,35,17,night);
+ poly(night,396,144,595,144,602,164,386,164);for(let x=393;x<591;x+=16){poly(x%32===9?'#693346':'#a44148',x+6,146,x+21,146,x+15,163,x,163);box(x,163,15,6,'#562338');box(x,163,15,2,'#f59658')}
+ box(392,146,205,2,hotColor());function hotColor(){return '#fe8555'}
+ for(let x of [402,584]){box(x,164,3,96,night);box(x-4,178,12,22,'#cf493e');box(x-2,181,8,16,gold);box(x,182,4,13,cream);glow(x+1,189,39,'255,134,44',.78)}
+ for(let x of [397,421,570,594]){let y=x===421?242:251;box(x,y,19,21,ink);box(x+2,y+2,15,16,'#783843');box(x+1,y+4,17,2,'#bf6c49');line(x+4,y+6,x+14,y+16,'#381f31',2)}
+ for(let i=0;i<3;i++){box(389-i*4,266+i*5,211+i*9,6,night);box(389-i*4,266+i*5,211+i*9,1,'#ad655d')}
+ box(0,281,640,79,'#16152a');
+ for(let i=0;i<530;i++){let x=n(640),y=281+n(78);box(x,y,3+n(38),1+n(2),oneSeed(['#422443','#1e1d38','#211731','#343051']))}
+ for(let [x,col] of [[312,'#a03c71'],[352,'#367281'],[377,'#d34554'],[405,'#ff9156'],[464,'#c57b56'],[546,'#299083'],[584,'#ef8053']]){for(let i=0;i<60;i++)box(x-10+n(22),281+n(79),n(19),1,col+oneSeed(['55','99','33']));glow(x,310,42,'219,76,55',.15)}
+ wire(382,1,640,18,71,ink,3);wire(389,-15,640,39,64,ink,2);
+ for(let i=0;i<310;i++){let x=n(640),y=n(336);line(x,y,x-2,y+3+n(12),'#b6b9ee36')}
+}
+function homeScreen(){
+ home=true;closeBox();$('home').hidden=false;document.querySelector('main').hidden=true;document.querySelector('header').hidden=true;
+ $('resume').hidden=!S;$('resume').innerHTML=S?'继续经营 <small>第 '+S.night+' 夜　'+fmt(S.cash)+'</small>'+icon('next'):'';
+ $('begin').className=S?'':'primary';$('begin').innerHTML=icon('plus')+'开始新游戏';
+ $('introSound').innerHTML=icon(sound?'sound':'mute');scrollTo(0,0)
+}
+function enter(reset=false){
+ if(reset)fresh();initCounter();if(!S.order)newOrder();home=false;$('home').hidden=true;document.querySelector('main').hidden=false;document.querySelector('header').hidden=false;closeBox();refresh();beep(570);scrollTo(0,0)
+}
+function begin(){if(!S)return opening();openBox('开始新游戏','<p>开始新游戏会覆盖第 '+S.night+' 夜的进度。要保留当前当铺，请返回选择「继续经营」。</p><button class="danger" onclick="opening()">覆盖并开新店</button><button onclick="closeBox()">返回</button>')}
+function guide(){openBox('店主手册','<h3>先撑过十二个雨夜</h3><p>每夜接待四位客人。验货后报价，点库存标价上架，等买家进店挑货。每三夜交一次租，现金为负就会失去铺子。</p><h3>把库存变成订单</h3><p>开局有磁带、怀表和散件。第一夜可以直接进工坊装配应急灯。送走一位卖家后取回，再决定交给委托人还是留下救急。大件占多格，点击当物可旋转、挪动或拆解。</p><h3>记住谁来过</h3><p>灰货能卖高价，也会引来失主。六位常客都有自己的立场。七号井的故事从第一件当物开始，手里的货会改变你能给出的答复。</p><small>本地单机，按行动计时。离开页面不会推进夜晚。</small><button class="primary" onclick="closeBox()">知道了</button>')}
+
+function renderStats(){
+ $('stats').innerHTML='<div class="stat">'+art('cash')+'<div><small>现金</small><strong class="gold">'+fmt(S.cash)+'</strong></div></div><div class="stat">'+art('rent')+'<div><small>'+(S.phase==='summary'||S.phase==='win'||S.phase==='lost'?'本期租金':left()?'第 '+(S.night+left())+' 夜交租':'今晚交租')+'</small><strong>'+fmt(rent())+'</strong></div></div><div class="stat" title="打烊查铺率 '+inspection()+'%">'+art('heat')+'<div><small>风声 <b class="bad">'+S.heat+'</b> / 100</small><div class="heat"><i style="width:'+S.heat+'%"></i></div></div></div>';
+ $('clock').innerHTML=icon('moon')+'第 '+S.night+' 夜 <i></i><span class="num">'+['19:00','20:30','22:00','23:30','01:00'][S.turn]+'</span>';
+ $('turn').innerHTML='客人 '+Math.min(4,S.turn+1)+'/4 '+[0,1,2,3].map(i=>'<i class="'+(i<=S.turn?'on':'')+'"></i>').join('');
+ $('turn').hidden=!S.customer;$('turn').style.display=S.customer?'flex':'none';
+ let used=S.stock.reduce((a,p)=>a+area(p.id),0),jobs=S.work.filter(Boolean);
+ $('stock').innerHTML='<div class="cap between"><h2>'+icon('bag')+'库存 <small>'+used+'/'+rows()*cols+'</small></h2><div class="flex"><button class="flat" onclick="tidy();refresh()">整理</button><button class="flat" onclick="catalog()">图鉴</button><button class="flat" onclick="upgrades()">整修</button><button class="flat" onclick="openStock()">管理</button></div></div><div class="stockBody"><div id="quick"><button style="color:#df9dfa" onclick="nightMarket()">后巷 · 微光</button><button onclick="bench(S.water.tank?3:0)">工坊 · '+(S.water.tank?'净水待取':jobs.length?jobs.some(p=>!p.wait)?'取货':jobs.length+' 台加工':'拆装制造')+'</button><button onclick="orderBook()">'+(S.order.done?'已交付':'委托 · '+items[S.order.id][0])+'</button><button onclick="journal()">七号井 '+S.chapter+'/6</button></div>'+gridHTML()+'</div>';
+ $('groups').innerHTML='<div class="cap between"><h2>'+icon('users')+'派系关系</h2><button class="flat" onclick="factions()">查看与请托 '+icon('next')+'</button></div><div class="factions">'+F.map((name,i)=>'<button class="faction" style="color:'+colors[i]+'" onclick="factions()">'+art('g'+i)+'<span>'+name+'</span><div class="rail"><i style="width:'+(S.rep[i]+50)+'%"></i></div><b>'+sign(S.rep[i])+'</b><span>'+relation(S.rep[i])+'</span></button>').join('')+'</div>'
+}
+function bid(v){
+ let p=S.customer;if(!p)return;let range=$('price');p.bid=lim(Math.round(v),Number(range.min),p.ask);range.value=p.bid;range.style.setProperty('--pct',100*(p.bid-range.min)/(range.max-range.min)+'%');$('bid').textContent=fmt(p.bid);$('odds').textContent=chance(p)+'%';$('odds').className=chance(p)<50?'bad':'good';$('profit').textContent=sign((p.known?base(p):items[p.id][1])-p.bid);
+ $('profit').className=(p.known?base(p):items[p.id][1])>=p.bid?'good':'bad';$('take').innerHTML=!put({id:p.id})?'空间不足 · 管理货架':S.cash<p.bid?(S.stock.length?'缺钱 · 去摆货':'现金不足'):icon('check')+(p.bid<p.ask?'递出报价':'确认收当');$('take').disabled=S.cash<p.bid&&!S.stock.length;save()
+}
+function renderTrade(){
+ let p=S.customer;if(p?.buy){buyView(p);return}if(p?.story){storyView(p);return}
+ if(!p){
+ $('dialogue').innerHTML='<h2 class="gold">夜市收摊</h2><p>今晚的客人都走了。'+(left()?'明早还得付水电和看店的钱。':'房东在门外等着收租。')+'先盘盘货架，再落锁吧。</p>';
+ $('trade').innerHTML='<div class="cap"><h2>'+icon('moon')+'打烊前盘点</h2></div><div class="deal"><div class="quote"><div><small>可用现金</small><strong class="gold">'+fmt(S.cash)+'</strong></div><div><small>今晚应付</small><strong>'+fmt(due())+'</strong></div></div><div>日常开销　'+fmt(expense())+'<br>今晚房租　'+fmt(left()?0:rent())+'<br>到期借款　'+fmt(S.loanDue===S.night?S.debt:0)+'</div><div class="notice">查铺率 <b class="bad">'+inspection()+'%</b> · 若被查，罚款 '+fmt(fines())+'，并没收一件未藏的灰货。<br>今夜急收　'+F[S.demand]+'</div><button onclick="openStock()">管理库存与展示</button><button class="primary" onclick="endNight()">打烊结算 '+icon('next')+'</button></div>';return
+ }
+ let [name,price,desc]=items[p.id];
+ if(p.id===0&&!p.dirty)desc='铜壳上刻着出厂编号，换上新垫圈就能继续用。';
+ if(p.id===0&&p.dirty&&p.owner!==1)desc='铜壳的编号被磨掉了，缝里还夹着碎封蜡。';
+ $('dialogue').innerHTML='<div class="flex"><h2 class="gold">'+names[p.look]+'</h2>'+tag(F[p.who],colors[p.who])+'</div><p>'+p.quote+'</p>';
+ $('trade').innerHTML='<div class="cap between"><h2>'+icon('trade')+'当物交易</h2>'+tag(p.dirty?'灰色交易':p.pledge?'隔夜寄当':'正当交易',p.dirty?coral:cyan)+'</div><div class="deal"><div class="hero"><div class="art"><canvas id="piece" data-art="'+p.id+'"></canvas></div><div><h3>'+name+' <small>'+footprints[p.id].join('×')+'</small></h3><p>'+desc+'</p></div></div><div class="quote"><div><small>客人要价</small><strong class="gold">'+fmt(p.ask)+'</strong></div><div><small>'+(p.known?'真实估值':'市场估值')+'</small><strong>'+value(p)+'</strong></div><button onclick="inspect()" class="flat" style="color:var(--mint)" '+(p.known?'disabled':'')+'>'+(p.known?'已验货':S.tools[0]?'免费验货':'验货 ₡9')+'</button></div><div class="risk">'+(p.dirty?icon('alert')+'收当风声 +'+riskBuy(p)+'　失主可能是'+F[p.owner]:'<span class="good">'+icon('check')+(p.pledge?' 留到明夜自动赎回 · 赎金 '+(p.known?fmt(Math.round(base(p)*1.26)):'按实价的 126%'):' 来源清白，收当不增加风声')+'</span>')+'</div><div class="bid"><div class="between"><b>我的出价</b><strong id="bid"></strong></div><div class="slider"><button aria-label="减价" onclick="bid(S.customer.bid-5)">−</button><input aria-label="我的出价" type="range" id="price" min="'+Math.ceil(p.ask*.5)+'" max="'+p.ask+'" value="'+p.bid+'" oninput="bid(this.value)"><button aria-label="加价" onclick="bid(S.customer.bid+5)">+</button></div><div class="between small"><span>成交率 <b id="odds"></b></span><span>预估差价 <b class="good" id="profit"></b></span></div></div><div class="actions"><button onclick="act(false)">婉拒</button><button class="primary" id="take" onclick="act(true)"></button></div></div>';
+ bid(p.bid)
+}
+function refresh(){
+ save();renderStats();renderTrade();$('display').innerHTML=windowHTML();$('turn').hidden=!!(S.customer?.buy||S.customer?.story);$('groups').innerHTML+='<div class="notice"><span>查铺 <b class="bad">'+inspection()+'%</b>　急收 · '+F[S.demand]+'</span><button class="flat" onclick="contacts()">名片</button><button class="flat" onclick="journal()">来信 '+icon('next')+'</button></div>';repaint();frame=0;
+ if(S.phase==='summary')openBox('第 '+S.night+' 夜 · 结算',S.summary.map(m=>'<div class="ledger">'+m+'</div>').join('')+'<div class="notice">结余 <strong class="total '+(S.cash<0?'bad':'gold')+'">'+fmt(S.cash)+'</strong></div><button class="primary" onclick="closeBox();continueNight()">'+(S.cash<0?'查看结局':S.night===12?'续签长约':'下一夜')+'</button>',true);
+ if(S.phase==='event'){
+ let e=eventData();openBox('第 '+S.night+' 夜 · '+e[0],'<p>'+e[1]+'</p>'+e.slice(2).map((a,i)=>'<button style="flex-direction:column;gap:1px" '+(S.cash+a[2]<0?'disabled':'')+' onclick="closeBox();choose('+i+')">'+a[0]+'<small>'+a[1]+'</small></button>').join(''),true)
+ }
+ if(S.phase==='lost'||S.phase==='win'){
+ let win=S.phase==='win';openBox(win?'长约到手':'当铺歇业','<div class="end">'+art(win?'logo':'rent')+'<h2 style="justify-content:center">'+(win?'这间铺子，留住了。':'第 '+S.night+' 夜 · 交还钥匙')+'</h2><p>'+(win?''+epilogue()+(S.embargo?'红隼把空管拿走了。两夜没开后门，小周把工钱带回了家。':S.glowSold>=2?'后门外又排起夜班工人。有人没带钱，带来了一块结婚的表。':''):S.reason)+'</p><p>累计出手 '+S.sold+' 件 · 制造 '+S.built+' 件 · 查铺 '+S.raids+' 次</p>'+(win?'<button class="primary" onclick="closeBox();tomorrow()">继续无尽经营</button>':'')+'<button onclick="opening()">重新开局</button></div>',true)
+ }
+}
+$('book').innerHTML=icon('book')+'<span>账本</span>';$('help').innerHTML=icon('help');
+try{let v=JSON.parse(localStorage.getItem(key));if(v&&v.S){S=v.S;sound=!!v.sound}}catch{}
+if(S){let old=!S.work;initCounter();if(old){S.chapter=chapters.filter(([d,n])=>d<S.night||d===S.night&&n<=S.turn).length;newOrder()}}
+$('sound').innerHTML=icon(sound?'sound':'mute');$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效');$('manual').innerHTML=icon('book');titleStreet();homeScreen();requestAnimationFrame(animate);
+</script></body></html>
